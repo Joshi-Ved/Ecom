@@ -1,7 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
-import nodemailer from "nodemailer";
 import path from "path";
+import crypto from "crypto";
+import Razorpay from "razorpay";
 import { fileURLToPath } from "url";
 
 dotenv.config({ path: ".env.local", override: true });
@@ -12,21 +13,51 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const stitchedRoot = path.join(__dirname, "stitch", "stitch");
-const verificationStore = new Map();
+const paymentRecords = [];
+const STATIC_USERS = [
+  {
+    email: "blankstar1233@gmail.com",
+    password: "Demo@123",
+    fullName: "Demo Portfolio User",
+    role: "Demo",
+    onboardingCompleted: false,
+    defaultRoute: "/onboarding/identity",
+    stats: {
+      portfolioValue: 125000,
+      riskProfile: "Balanced",
+    },
+  },
+  {
+    email: "test@gmail.com",
+    password: "test@1",
+    fullName: "Ava Thompson",
+    role: "Institutional Client",
+    onboardingCompleted: true,
+    defaultRoute: "/home",
+    stats: {
+      portfolioValue: 4822150,
+      riskProfile: "Growth",
+    },
+  },
+  {
+    email: "client@finbridge.com",
+    password: "Client@123",
+    fullName: "Michael Reid",
+    role: "Private Office",
+    onboardingCompleted: true,
+    defaultRoute: "/home",
+    stats: {
+      portfolioValue: 9350400,
+      riskProfile: "Conservative",
+    },
+  },
+];
 
 app.use(express.json());
-app.use(express.static(stitchedRoot));
+app.use(express.static(stitchedRoot, { index: false }));
 
 function resolvePage(relativePath) {
   return path.join(stitchedRoot, relativePath);
-}
-
-function validEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function createVerificationCode() {
-  return String(Math.floor(100000 + Math.random() * 900000));
 }
 
 function jitter(base, percent = 0.04, precision = 2) {
@@ -44,25 +75,21 @@ function formatAgo() {
   return `${mins}m ago`;
 }
 
-function getTransporter() {
-  const host = process.env.SMTP_HOST;
-  const portValue = Number(process.env.SMTP_PORT || 587);
-  const secure = String(process.env.SMTP_SECURE || "false").toLowerCase() === "true";
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+function getRazorpayConfig() {
+  const keyId = process.env.RAZORPAY_KEY_ID || "";
+  const keySecret = process.env.RAZORPAY_KEY_SECRET || "";
+  return { keyId, keySecret };
+}
 
-  if (!host || !user || !pass || pass === "replace-with-app-password") {
+function getRazorpayClient() {
+  const { keyId, keySecret } = getRazorpayConfig();
+  if (!keyId || !keySecret) {
     return null;
   }
 
-  return nodemailer.createTransport({
-    host,
-    port: portValue,
-    secure,
-    auth: {
-      user,
-      pass,
-    },
+  return new Razorpay({
+    key_id: keyId,
+    key_secret: keySecret,
   });
 }
 
@@ -106,6 +133,26 @@ app.get("/settings", (_req, res) => {
   res.sendFile(resolvePage(path.join("settings", "code.html")));
 });
 
+app.get("/plans", (_req, res) => {
+  res.sendFile(resolvePage(path.join("plans", "code.html")));
+});
+
+app.get("/reports", (_req, res) => {
+  res.sendFile(resolvePage(path.join("reports", "code.html")));
+});
+
+app.get("/alerts", (_req, res) => {
+  res.sendFile(resolvePage(path.join("alerts", "code.html")));
+});
+
+app.get("/support", (_req, res) => {
+  res.sendFile(resolvePage(path.join("support", "code.html")));
+});
+
+app.get("/payments", (_req, res) => {
+  res.sendFile(resolvePage(path.join("payments", "code.html")));
+});
+
 app.get("/sign-in", (_req, res) => {
   res.sendFile(resolvePage(path.join("sign_in", "code.html")));
 });
@@ -126,17 +173,139 @@ app.get("/onboarding/final-review", (_req, res) => {
   res.sendFile(resolvePage(path.join("onboarding_final_review", "code.html")));
 });
 
-app.get("/api/clerk-status", (_req, res) => {
-  const publishable = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
-  const secret = process.env.CLERK_SECRET_KEY || "";
+app.post("/api/auth/login", (req, res) => {
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const password = String(req.body?.password || "");
 
-  res.json({
-    publishableConfigured: Boolean(publishable),
-    secretConfigured: Boolean(secret),
-    publishableKeyPreview: publishable ? `${publishable.slice(0, 14)}...` : "missing",
+  if (!email || !password) {
+    return res.status(400).json({ ok: false, message: "Email and password are required." });
+  }
+
+  const user = STATIC_USERS.find((entry) => entry.email === email && entry.password === password);
+  if (!user) {
+    return res.status(401).json({ ok: false, message: "Invalid email or password." });
+  }
+
+  return res.json({
+    ok: true,
+    message: "Login successful.",
+    user: {
+      email: user.email,
+      fullName: user.fullName,
+      role: user.role,
+      onboardingCompleted: user.onboardingCompleted,
+      defaultRoute: user.defaultRoute,
+      stats: user.stats,
+    },
   });
 });
 
+app.get("/api/auth/static-users", (_req, res) => {
+  res.json({
+    ok: true,
+    users: STATIC_USERS.map((entry) => ({
+      email: entry.email,
+      fullName: entry.fullName,
+      role: entry.role,
+      onboardingCompleted: entry.onboardingCompleted,
+      defaultRoute: entry.defaultRoute,
+    })),
+  });
+});
+
+app.post("/api/payments/create-order", async (req, res) => {
+  const razorpay = getRazorpayClient();
+  const { keyId } = getRazorpayConfig();
+  if (!razorpay || !keyId) {
+    return res.status(500).json({
+      ok: false,
+      message: "Razorpay keys are missing. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.local",
+    });
+  }
+
+  const amountInr = Number(req.body?.amountInr || 0);
+  const currency = String(req.body?.currency || "INR").toUpperCase();
+  const payerName = String(req.body?.payerName || "FinBridge User").trim();
+  const payerEmail = String(req.body?.payerEmail || "").trim().toLowerCase();
+
+  if (!Number.isFinite(amountInr) || amountInr <= 0) {
+    return res.status(400).json({ ok: false, message: "Amount must be a number greater than 0." });
+  }
+
+  const amountPaise = Math.round(amountInr * 100);
+
+  try {
+    const order = await razorpay.orders.create({
+      amount: amountPaise,
+      currency,
+      receipt: `fb_${Date.now()}`,
+      notes: {
+        payerName,
+        payerEmail,
+        mode: "test",
+      },
+    });
+
+    return res.json({
+      ok: true,
+      keyId,
+      order,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      ok: false,
+      message: "Could not create Razorpay order.",
+      error: String(error?.message || error),
+    });
+  }
+});
+
+app.post("/api/payments/verify", (req, res) => {
+  const { keySecret } = getRazorpayConfig();
+  if (!keySecret) {
+    return res.status(500).json({ ok: false, message: "Missing RAZORPAY_KEY_SECRET for verification." });
+  }
+
+  const orderId = String(req.body?.razorpay_order_id || "").trim();
+  const paymentId = String(req.body?.razorpay_payment_id || "").trim();
+  const signature = String(req.body?.razorpay_signature || "").trim();
+
+  if (!orderId || !paymentId || !signature) {
+    return res.status(400).json({ ok: false, message: "Payment verification payload is incomplete." });
+  }
+
+  const expected = crypto
+    .createHmac("sha256", keySecret)
+    .update(`${orderId}|${paymentId}`)
+    .digest("hex");
+
+  const isValid = expected.length === signature.length
+    && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+
+  if (!isValid) {
+    return res.status(400).json({ ok: false, message: "Invalid payment signature." });
+  }
+
+  paymentRecords.push({
+    orderId,
+    paymentId,
+    verifiedAt: new Date().toISOString(),
+  });
+
+  return res.json({
+    ok: true,
+    verified: true,
+    orderId,
+    paymentId,
+  });
+});
+
+app.get("/api/payments/history", (_req, res) => {
+  return res.json({
+    ok: true,
+    records: paymentRecords.slice(-20).reverse(),
+  });
+});
 app.get("/api/live-overview", (_req, res) => {
   const retention = jitter(98, 0.012, 1);
 
@@ -311,87 +480,12 @@ app.get("/api/crm-retention", (_req, res) => {
   });
 });
 
-app.post("/api/send-verification", async (req, res) => {
-  const email = String(req.body?.email || "").trim().toLowerCase();
-  if (!validEmail(email)) {
-    return res.status(400).json({ ok: false, message: "Provide a valid email address." });
-  }
-
-  const code = createVerificationCode();
-  verificationStore.set(email, {
-    code,
-    expiresAt: Date.now() + 10 * 60 * 1000,
-  });
-
-  const from = process.env.MAIL_FROM || "2023.ved.joshi@ves.ac.in";
-  const appBaseUrl = process.env.APP_BASE_URL || `http://localhost:${port}`;
-
-  const mailHtml = `
-    <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #102724;">
-      <h2>FinBridge Verification Code</h2>
-      <p>Your one-time verification code is:</p>
-      <p style="font-size: 28px; font-weight: 700; letter-spacing: 3px;">${code}</p>
-      <p>This code expires in 10 minutes.</p>
-      <p>Requested from: ${appBaseUrl}</p>
-    </div>
-  `;
-
-  const transporter = getTransporter();
-  if (!transporter) {
-    console.log(`[demo-mail] Verification email requested for ${email}. Code: ${code}`);
-    return res.json({
-      ok: true,
-      message: "SMTP not configured yet. Demo mode logged the verification code on the server.",
-      demoMode: true,
-    });
-  }
-
-  try {
-    await transporter.sendMail({
-      from,
-      to: email,
-      subject: "FinBridge Account Verification",
-      html: mailHtml,
-    });
-
-    return res.json({
-      ok: true,
-      message: `Verification email sent from ${from} to ${email}.`,
-      demoMode: false,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      ok: false,
-      message: "Unable to send verification email. Check SMTP credentials.",
-      error: String(error?.message || error),
-    });
-  }
+app.use("/api", (_req, res) => {
+  return res.status(404).json({ ok: false, message: "API endpoint not found." });
 });
 
-app.post("/api/verify-code", (req, res) => {
-  const email = String(req.body?.email || "").trim().toLowerCase();
-  const code = String(req.body?.code || "").trim();
-
-  if (!validEmail(email) || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ ok: false, message: "Email or code format is invalid." });
-  }
-
-  const saved = verificationStore.get(email);
-  if (!saved) {
-    return res.status(404).json({ ok: false, message: "No verification request found for this email." });
-  }
-
-  if (Date.now() > saved.expiresAt) {
-    verificationStore.delete(email);
-    return res.status(410).json({ ok: false, message: "Code expired. Request a new one." });
-  }
-
-  if (saved.code !== code) {
-    return res.status(401).json({ ok: false, message: "Incorrect verification code." });
-  }
-
-  verificationStore.delete(email);
-  return res.json({ ok: true, message: "Email verification successful." });
+app.use((_req, res) => {
+  return res.status(404).sendFile(resolvePage("404.html"));
 });
 
 app.listen(port, () => {
