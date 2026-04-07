@@ -152,7 +152,7 @@
 <div class="flex gap-4">
 <div class="bg-surface-container-low p-4 rounded-xl text-center">
 <div class="text-[10px] uppercase tracking-widest font-bold text-outline">Confidence Score</div>
-<div class="text-2xl font-bold">98.4%</div>
+<div id="crmConfidence" class="text-2xl font-bold">98.4%</div>
 </div>
 </div>
 </div>
@@ -240,7 +240,7 @@
                     View Full Audit <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </button>
 </div>
-<div class="divide-y divide-outline-variant/10">
+<div id="crmQueue" class="divide-y divide-outline-variant/10">
 <!-- List Item 1 -->
 <div class="group px-8 py-6 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer grid grid-cols-12 items-center">
 <div class="col-span-4 flex items-center gap-4">
@@ -398,5 +398,6 @@
 </div>
 </section>
 </main>
+<script src="/live-dashboard.js"></script>
 <script src="/crm/crm-retention.js"></script>
 </body></html>

@@ -29,6 +29,21 @@ function createVerificationCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
 }
 
+function jitter(base, percent = 0.04, precision = 2) {
+  const swing = base * percent;
+  const value = base + (Math.random() * swing * 2 - swing);
+  return Number(value.toFixed(precision));
+}
+
+function jitterInt(base, percent = 0.04) {
+  return Math.max(0, Math.round(jitter(base, percent, 0)));
+}
+
+function formatAgo() {
+  const mins = Math.max(1, Math.floor(Math.random() * 50));
+  return `${mins}m ago`;
+}
+
 function getTransporter() {
   const host = process.env.SMTP_HOST;
   const portValue = Number(process.env.SMTP_PORT || 587);
@@ -119,6 +134,161 @@ app.get("/api/clerk-status", (_req, res) => {
     publishableConfigured: Boolean(publishable),
     secretConfigured: Boolean(secret),
     publishableKeyPreview: publishable ? `${publishable.slice(0, 14)}...` : "missing",
+  });
+});
+
+app.get("/api/live-overview", (_req, res) => {
+  const retention = jitter(98, 0.012, 1);
+
+  res.json({
+    aumBillions: jitter(4.2, 0.08, 2),
+    annualizedAlphaPercent: jitter(12.4, 0.07, 2),
+    retentionPercent: retention,
+    globalHubs: jitterInt(15, 0.06),
+    conciergeCoverage: Math.random() > 0.5 ? "24/7" : "24/6",
+    securityBreaches: 0,
+    liveStatus: retention > 97 ? "Excellent" : "Stable",
+    updatedAt: new Date().toISOString(),
+  });
+});
+
+app.get("/api/live-markets", (_req, res) => {
+  const seed = [
+    {
+      symbol: "AAPL",
+      name: "Apple Inc.",
+      price: 181.42,
+      changePercent: 1.24,
+      marketCapTrillion: 2.82,
+    },
+    {
+      symbol: "MSFT",
+      name: "Microsoft Corp.",
+      price: 415.5,
+      changePercent: 0.88,
+      marketCapTrillion: 3.09,
+    },
+    {
+      symbol: "NVDA",
+      name: "NVIDIA Corporation",
+      price: 822.79,
+      changePercent: 4.02,
+      marketCapTrillion: 2.06,
+    },
+    {
+      symbol: "TSLA",
+      name: "Tesla, Inc.",
+      price: 202.64,
+      changePercent: -2.15,
+      marketCapTrillion: 0.65,
+    },
+  ];
+
+  const equities = seed.map((item) => {
+    const change = jitter(item.changePercent, 0.35, 2);
+    return {
+      ...item,
+      price: jitter(item.price, 0.015, 2),
+      changePercent: change,
+      trend: Math.max(8, Math.min(96, Math.round(50 + change * 10))),
+    };
+  });
+
+  res.json({
+    volatilityIndex: jitter(14.22, 0.12, 2),
+    volatilityDeltaPercent: jitter(-1.2, 0.45, 2),
+    sentiment: Math.random() > 0.4 ? "Bullish" : "Balanced",
+    commodities: {
+      gold: jitter(2114.1, 0.018, 2),
+      brent: jitter(82.14, 0.03, 2),
+      eurusd: jitter(1.0832, 0.002, 4),
+      gbpusd: jitter(1.2654, 0.002, 4),
+    },
+    equities,
+    updatedAt: new Date().toISOString(),
+  });
+});
+
+app.get("/api/live-revenue", (_req, res) => {
+  const totalRevenue = jitterInt(12842000, 0.05);
+  const grossMargin = jitter(64.8, 0.04, 1);
+  const arpu = jitterInt(2410, 0.08);
+
+  res.json({
+    totalRevenue,
+    totalRevenueDeltaPercent: jitter(14.2, 0.2, 1),
+    grossMarginPercent: grossMargin,
+    grossMarginDeltaPercent: jitter(-0.4, 0.6, 1),
+    arpu,
+    arpuDeltaPercent: jitter(8.1, 0.24, 1),
+    channels: [
+      {
+        channel: "Institutional Referrals",
+        conversions: jitterInt(1240, 0.18),
+        cac: jitter(450, 0.15, 2),
+        ratio: jitter(12.4, 0.18, 1),
+        contribution: jitterInt(5200000, 0.15),
+      },
+      {
+        channel: "Direct Search",
+        conversions: jitterInt(3850, 0.16),
+        cac: jitter(1200, 0.14, 2),
+        ratio: jitter(4.2, 0.2, 1),
+        contribution: jitterInt(3100000, 0.15),
+      },
+      {
+        channel: "Executive Outreach",
+        conversions: jitterInt(840, 0.2),
+        cac: jitter(2800, 0.12, 2),
+        ratio: jitter(8.9, 0.2, 1),
+        contribution: jitterInt(2800000, 0.18),
+      },
+      {
+        channel: "Industry Events",
+        conversions: jitterInt(420, 0.25),
+        cac: jitter(8400, 0.1, 2),
+        ratio: jitter(1.8, 0.26, 1),
+        contribution: jitterInt(1200000, 0.2),
+      },
+    ],
+    updatedAt: new Date().toISOString(),
+  });
+});
+
+app.get("/api/live-crm-queue", (_req, res) => {
+  res.json({
+    confidenceScore: jitter(98.4, 0.02, 1),
+    activeQueue: [
+      {
+        client: "Vanguard Institutional",
+        ref: "#8812-TX",
+        issue: "Transaction Lock: Liquidity Audit",
+        priority: "High Priority",
+        signal: formatAgo(),
+      },
+      {
+        client: "Blackstone Private Equity",
+        ref: "#9041-KYC",
+        issue: "Passport Renewal Dependency",
+        priority: "Processing",
+        signal: formatAgo(),
+      },
+      {
+        client: "Sovereign Wealth Fund X",
+        ref: "#4421-MK",
+        issue: "Margin Call Clarification",
+        priority: "Under Review",
+        signal: formatAgo(),
+      },
+      {
+        client: "Helios Strategic Capital",
+        ref: "#3319-SC",
+        issue: "Security Policy Exception",
+        priority: "Escalated",
+        signal: formatAgo(),
+      },
+    ],
+    updatedAt: new Date().toISOString(),
   });
 });
 

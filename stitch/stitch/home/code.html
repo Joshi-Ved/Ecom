@@ -136,12 +136,12 @@
 <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] mt-12 self-start transform transition-transform hover:-translate-y-1">
 <span class="material-symbols-outlined text-4xl text-secondary mb-4" data-icon="account_balance_wallet">account_balance_wallet</span>
 <h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-2">AUM Managed</h3>
-<p class="text-4xl font-extrabold tracking-tighter">$4.2B+</p>
+<p id="homeAum" class="text-4xl font-extrabold tracking-tighter">$4.2B+</p>
 </div>
 <div class="bg-primary-container p-8 rounded-xl shadow-xl self-end mb-12 transform transition-transform hover:-translate-y-1">
 <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-4" data-icon="query_stats">query_stats</span>
 <h3 class="text-sm font-bold uppercase tracking-widest text-on-primary-container mb-2">Annualized Alpha</h3>
-<p class="text-4xl font-extrabold tracking-tighter text-white">12.4%</p>
+<p id="homeAlpha" class="text-4xl font-extrabold tracking-tighter text-white">12.4%</p>
 </div>
 <div class="col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] transform transition-transform hover:-translate-y-1">
 <div class="flex justify-between items-end">
@@ -226,15 +226,15 @@
 <div class="container mx-auto px-8">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
 <div class="space-y-2">
-<p class="text-5xl font-extrabold tracking-tighter text-primary">98%</p>
+<p id="homeRetention" class="text-5xl font-extrabold tracking-tighter text-primary">98%</p>
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Retention Rate</p>
 </div>
 <div class="space-y-2">
-<p class="text-5xl font-extrabold tracking-tighter text-primary">15+</p>
+<p id="homeHubs" class="text-5xl font-extrabold tracking-tighter text-primary">15+</p>
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Global Hubs</p>
 </div>
 <div class="space-y-2">
-<p class="text-5xl font-extrabold tracking-tighter text-primary">24/7</p>
+<p id="homeCoverage" class="text-5xl font-extrabold tracking-tighter text-primary">24/7</p>
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Concierge Support</p>
 </div>
 <div class="space-y-2">
@@ -325,8 +325,9 @@
 <p class="text-xs opacity-50">© 2024 FinBridge Institutional Suite. All rights reserved.</p>
 <div class="flex items-center gap-2">
 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<p class="text-[10px] uppercase tracking-widest font-bold opacity-70">Systems Operational: Tier-1 Security Active</p>
+<p class="text-[10px] uppercase tracking-widest font-bold opacity-70">Systems Operational: <span id="homeLiveStatus">Tier-1 Security Active</span></p>
 </div>
 </div>
 </footer>
+<script src="/live-dashboard.js"></script>
 </body></html>

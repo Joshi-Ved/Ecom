@@ -166,11 +166,11 @@
 <div class="flex gap-4">
 <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] min-w-[160px]">
 <p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Volatility Index</p>
-<p class="text-2xl font-bold text-on-surface">14.22 <span class="text-xs text-error font-normal">-1.2%</span></p>
+<p class="text-2xl font-bold text-on-surface"><span id="marketVolatility">14.22</span> <span id="marketVolatilityDelta" class="text-xs text-error font-normal">-1.2%</span></p>
 </div>
 <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] min-w-[160px]">
 <p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Global Sentiment</p>
-<p class="text-2xl font-bold text-on-tertiary-container">Bullish</p>
+<p id="marketSentiment" class="text-2xl font-bold text-on-tertiary-container">Bullish</p>
 </div>
 </div>
 </div>
@@ -257,7 +257,7 @@
 <th class="px-8 py-4 text-center">Trend</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-surface-container-low">
+<tbody id="marketTableBody" class="divide-y divide-surface-container-low">
 <tr class="hover:bg-surface-container-low/30 transition-colors">
 <td class="px-8 py-5 font-bold text-primary">AAPL</td>
 <td class="px-8 py-5 text-on-surface-variant">Apple Inc.</td>
@@ -348,7 +348,7 @@
 <span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">grid_goldenratio</span>
 <span class="text-[10px] font-bold text-slate-400">GOLD (GC)</span>
 </div>
-<p class="text-2xl font-bold">$2,114.10</p>
+<p id="marketGold" class="text-2xl font-bold">$2,114.10</p>
 <p class="text-xs text-tertiary-fixed-dim">+0.45%</p>
 </div>
 <div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
@@ -356,7 +356,7 @@
 <span class="material-symbols-outlined text-on-surface-variant">oil_barrel</span>
 <span class="text-[10px] font-bold text-on-surface-variant">BRENT OIL</span>
 </div>
-<p class="text-2xl font-bold text-on-surface">$82.14</p>
+<p id="marketBrent" class="text-2xl font-bold text-on-surface">$82.14</p>
 <p class="text-xs text-error">-1.12%</p>
 </div>
 <div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
@@ -364,7 +364,7 @@
 <span class="material-symbols-outlined text-on-surface-variant">euro</span>
 <span class="text-[10px] font-bold text-on-surface-variant">EUR/USD</span>
 </div>
-<p class="text-2xl font-bold text-on-surface">1.0832</p>
+<p id="marketEurusd" class="text-2xl font-bold text-on-surface">1.0832</p>
 <p class="text-xs text-on-tertiary-container">+0.05%</p>
 </div>
 <div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
@@ -372,7 +372,7 @@
 <span class="material-symbols-outlined text-on-surface-variant">currency_pound</span>
 <span class="text-[10px] font-bold text-on-surface-variant">GBP/USD</span>
 </div>
-<p class="text-2xl font-bold text-on-surface">1.2654</p>
+<p id="marketGbpusd" class="text-2xl font-bold text-on-surface">1.2654</p>
 <p class="text-xs text-error">-0.12%</p>
 </div>
 </div>
@@ -399,4 +399,5 @@
 <span class="text-[10px]">Account</span>
 </a>
 </nav>
+<script src="/live-dashboard.js"></script>
 </body></html>

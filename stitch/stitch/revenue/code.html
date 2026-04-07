@@ -157,9 +157,9 @@
 <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-4">Total Revenue</p>
 <div class="flex items-end gap-3">
-<span class="text-4xl font-bold tracking-tight">$12,842,000</span>
+<span id="revTotalRevenue" class="text-4xl font-bold tracking-tight">$12,842,000</span>
 <span class="text-on-tertiary-fixed-variant bg-tertiary-fixed/20 px-2 py-0.5 rounded text-xs font-bold flex items-center gap-1 mb-1">
-<span class="material-symbols-outlined text-sm">trending_up</span> 14.2%
+<span class="material-symbols-outlined text-sm">trending_up</span> <span id="revTotalDelta">14.2%</span>
                     </span>
 </div>
 <div class="mt-6 h-1 w-full bg-surface-container-low rounded-full overflow-hidden">
@@ -169,9 +169,9 @@
 <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-4">Gross Margin</p>
 <div class="flex items-end gap-3">
-<span class="text-4xl font-bold tracking-tight">64.8%</span>
+<span id="revGrossMargin" class="text-4xl font-bold tracking-tight">64.8%</span>
 <span class="text-on-error-container bg-error-container/20 px-2 py-0.5 rounded text-xs font-bold flex items-center gap-1 mb-1">
-<span class="material-symbols-outlined text-sm">trending_down</span> 0.4%
+<span class="material-symbols-outlined text-sm">trending_down</span> <span id="revGrossDelta">0.4%</span>
                     </span>
 </div>
 <div class="mt-6 h-1 w-full bg-surface-container-low rounded-full overflow-hidden">
@@ -181,9 +181,9 @@
 <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
 <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-4">Avg Revenue Per User</p>
 <div class="flex items-end gap-3">
-<span class="text-4xl font-bold tracking-tight">$2,410</span>
+<span id="revArpu" class="text-4xl font-bold tracking-tight">$2,410</span>
 <span class="text-on-tertiary-fixed-variant bg-tertiary-fixed/20 px-2 py-0.5 rounded text-xs font-bold flex items-center gap-1 mb-1">
-<span class="material-symbols-outlined text-sm">trending_up</span> 8.1%
+<span class="material-symbols-outlined text-sm">trending_up</span> <span id="revArpuDelta">8.1%</span>
                     </span>
 </div>
 <div class="mt-6 h-1 w-full bg-surface-container-low rounded-full overflow-hidden">
@@ -293,7 +293,7 @@
 <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Trend</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-surface-container">
+<tbody id="revenueChannelBody" class="divide-y divide-surface-container">
 <tr class="hover:bg-surface-container-low/50 transition-colors">
 <td class="px-8 py-6">
 <div class="flex items-center gap-3">
@@ -380,4 +380,5 @@
 <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
 <span class="text-[10px] uppercase tracking-widest font-extrabold">FCA Regulated</span>
 </div>
+<script src="/live-dashboard.js"></script>
 </body></html>
