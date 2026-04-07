@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investment Preferences | Sovereign Reserve</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474d",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00513b",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "tertiary": "#000000",
+                        "primary-container": "#0d1c32",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed": "#ffdea5",
+                        "outline-variant": "#c5c6cd",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#a6f2d1",
+                        "secondary": "#775a19",
+                        "on-secondary-container": "#785a1a",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#515f78",
+                        "tertiary-fixed-dim": "#8bd6b6",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-background": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#39475f",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#002116",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-container": "#479175",
+                        "outline": "#75777e",
+                        "on-surface": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002116",
+                        "on-primary-container": "#76849f",
+                        "inverse-primary": "#b9c7e4",
+                        "primary": "#000000",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-secondary-fixed": "#261900",
+                        "secondary-container": "#fed488",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] h-20">
+<div class="flex justify-between items-center h-full px-8 w-full mx-auto max-w-screen-2xl font-['Inter'] tracking-tight">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 uppercase">
+                Sovereign Reserve
+            </div>
+<div class="flex items-center gap-x-8">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer active:opacity-70" href="#">Support</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer active:opacity-70" href="#">Security</a>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition-all active:scale-95">Save &amp; Exit</button>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen pt-20">
+<!-- SideNavBar -->
+<aside class="h-[calc(100vh-5rem)] w-72 bg-slate-50 dark:bg-slate-900 flex flex-col py-10 px-6 gap-y-8 sticky top-20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="close-up professional headshot portrait of a sophisticated person in a corporate environment with soft architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjtYwjXweE9k_I92i6z5gnBp7r4nUv4Rn4J_neJwLGo_Aoegm81VoUVGV6fiZrI2QxDa-HymzUk2yPa1C2xVKcd44J-SEEpM2e1WHyXddS_czbE6ZsB1YhN0ooUBHaQkcFKC2rBahHpbIfrKAGgdp6wLmJ6dl-x3uTto__inWWUrZ8ad3jTpduZ3etYAHfxZKfDxNkw4oZtvcbih_k_yW-iRH12UlZ0pIUDNenFYBrXeoU-WsE8D4XCo909H-zGNhC2VTT2xu4m7Lf"/>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-slate-100 font-bold text-sm">Onboarding</h3>
+<p class="text-[10px] uppercase tracking-widest text-slate-500">Verification Phase</p>
+</div>
+</div>
+<nav class="flex flex-col gap-y-2">
+<!-- Identity -->
+<div class="flex items-center gap-4 p-4 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group active:scale-98 duration-200">
+<span class="material-symbols-outlined group-hover:text-slate-900" data-icon="fingerprint">fingerprint</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px] font-medium">Identity</span>
+</div>
+<!-- Preferences (ACTIVE) -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-white dark:bg-slate-950 text-slate-900 dark:text-white font-bold shadow-sm active:scale-98 duration-200">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Preferences</span>
+</div>
+<!-- Account -->
+<div class="flex items-center gap-4 p-4 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group active:scale-98 duration-200">
+<span class="material-symbols-outlined group-hover:text-slate-900" data-icon="person_add">person_add</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px] font-medium">Account</span>
+</div>
+<!-- Review -->
+<div class="flex items-center gap-4 p-4 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group active:scale-98 duration-200">
+<span class="material-symbols-outlined group-hover:text-slate-900" data-icon="verified_user">verified_user</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px] font-medium">Review</span>
+</div>
+</nav>
+<div class="mt-auto">
+<button class="w-full py-3 px-4 border border-outline-variant/30 text-[11px] uppercase tracking-widest font-bold text-slate-900 dark:text-white hover:bg-slate-100 transition-colors">
+                    Contact Advisor
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 bg-surface p-12 overflow-y-auto">
+<div class="max-w-4xl mx-auto">
+<!-- Hero Header - Editorial Style -->
+<div class="mb-16">
+<span class="inline-block px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold tracking-[0.2em] uppercase rounded-full mb-6">Phase 02 / Investment</span>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4 leading-tight">Define your legacy.</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">Tailor your portfolio to align with your long-term vision. Every decision made here informs the structural integrity of your Sovereign Reserve account.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Controls -->
+<div class="md:col-span-7 space-y-12">
+<!-- Risk Profile Selection -->
+<section>
+<label class="block text-[11px] font-bold tracking-[0.1em] uppercase text-on-surface-variant mb-6">Risk Profile Strategy</label>
+<div class="grid grid-cols-5 gap-3">
+<!-- Option 1 -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-full h-2 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer rounded-sm"></div>
+<span class="text-[9px] font-medium text-outline">CONSERVATIVE</span>
+</div>
+<!-- Option 2 -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-full h-2 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer rounded-sm"></div>
+<span class="text-[9px] font-medium text-outline">MODERATE</span>
+</div>
+<!-- Option 3: ACTIVE -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-full h-2 bg-primary cursor-pointer rounded-sm"></div>
+<span class="text-[9px] font-bold text-primary">BALANCED</span>
+</div>
+<!-- Option 4 -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-full h-2 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer rounded-sm"></div>
+<span class="text-[9px] font-medium text-outline">GROWTH</span>
+</div>
+<!-- Option 5 -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-full h-2 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer rounded-sm"></div>
+<span class="text-[9px] font-medium text-outline">AGGRESSIVE</span>
+</div>
+</div>
+<p class="mt-6 text-sm text-on-surface-variant bg-surface-container-low p-4 leading-relaxed">
+                                A <span class="font-bold text-on-surface">Balanced</span> approach prioritizes preservation while maintaining 60% exposure to high-yield equity markets. Ideal for an 8-15 year horizon.
+                            </p>
+</section>
+<!-- Investment Horizon -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<label class="text-[11px] font-bold tracking-[0.1em] uppercase text-on-surface-variant">Investment Horizon</label>
+<span class="text-3xl font-light tracking-tighter text-on-surface">12 <span class="text-sm font-medium tracking-normal text-on-surface-variant">Years</span></span>
+</div>
+<input class="w-full h-1 bg-surface-container appearance-none cursor-pointer accent-primary" max="40" min="1" type="range" value="12"/>
+<div class="flex justify-between mt-3 text-[10px] font-medium text-outline">
+<span>1 YEAR</span>
+<span>40 YEARS</span>
+</div>
+</section>
+<!-- Goal Input -->
+<section>
+<div class="relative">
+<label class="block text-[11px] font-bold tracking-[0.1em] uppercase text-on-surface-variant mb-2">Primary Objective</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-secondary focus:ring-0 transition-all py-3 text-lg font-medium placeholder:text-outline-variant/60" placeholder="e.g. Generational Wealth Transfer" type="text"/>
+</div>
+</section>
+</div>
+<!-- Right Column: Visualizations & Card -->
+<div class="md:col-span-5 space-y-6">
+<!-- Target Asset Allocation Card -->
+<div class="bg-surface-container-lowest p-8 shadow-[0px_12px_32px_rgba(13,28,50,0.06)] rounded-lg">
+<h4 class="text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-8 text-center">Target Allocation</h4>
+<div class="relative w-48 h-48 mx-auto mb-10">
+<!-- Minimalist Donut Chart - Mock -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#0d1c32" stroke-dasharray="60, 100" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#ffdea5" stroke-dasharray="25, 100" stroke-dashoffset="-60" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#f3f4f5" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Equity</span>
+<span class="text-2xl font-extrabold tracking-tighter">60%</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="font-medium text-on-surface">Global Equities</span>
+</div>
+<span class="font-bold text-on-surface">60%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<span class="font-medium text-on-surface">Fixed Income</span>
+</div>
+<span class="font-bold text-on-surface">25%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-surface-container"></div>
+<span class="font-medium text-on-surface">Alternative Assets</span>
+</div>
+<span class="font-bold text-on-surface">15%</span>
+</div>
+</div>
+</div>
+<!-- CTA Area -->
+<div class="flex flex-col gap-4">
+<a class="w-full bg-primary text-on-primary py-5 rounded-lg font-bold text-sm tracking-widest uppercase hover:opacity-90 transition-all flex items-center justify-center gap-2" href="/onboarding/account-setup">
+                                Confirm &amp; Continue
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+<a class="w-full text-on-surface-variant py-4 text-[11px] font-bold tracking-[0.2em] uppercase hover:text-on-surface transition-colors text-center" href="/onboarding/identity">
+                                Back to Identity
+                            </a>
+</div>
+</div>
+</div>
+<!-- Bento Style Secondary Information -->
+<div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-primary-container p-6 rounded-lg text-white">
+<span class="material-symbols-outlined mb-4 text-secondary-fixed" data-icon="verified_user">verified_user</span>
+<h5 class="text-sm font-bold uppercase tracking-widest mb-2">Fiduciary Standard</h5>
+<p class="text-xs text-white/70 leading-relaxed">Our allocation engine adheres to the highest institutional standards of modern portfolio theory.</p>
+</div>
+<div class="bg-surface-container-high p-6 rounded-lg">
+<span class="material-symbols-outlined mb-4" data-icon="monitoring">monitoring</span>
+<h5 class="text-sm font-bold uppercase tracking-widest mb-2">Dynamic Rebalancing</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">Your target allocation will be automatically maintained through our quarterly drift analysis.</p>
+</div>
+<div class="bg-surface-container-high p-6 rounded-lg">
+<span class="material-symbols-outlined mb-4" data-icon="lock">lock</span>
+<h5 class="text-sm font-bold uppercase tracking-widest mb-2">Private &amp; Secure</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">Your preferences are encrypted and only accessible by your dedicated wealth advisor.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="/onboarding-guard.js"></script>
+</body></html>

@@ -1,0 +1,221 @@
+import express from "express";
+import dotenv from "dotenv";
+import nodemailer from "nodemailer";
+import path from "path";
+import { fileURLToPath } from "url";
+
+dotenv.config({ path: ".env.local", override: true });
+
+const app = express();
+const port = Number(process.env.PORT || 3000);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const stitchedRoot = path.join(__dirname, "stitch", "stitch");
+const verificationStore = new Map();
+
+app.use(express.json());
+app.use(express.static(stitchedRoot));
+
+function resolvePage(relativePath) {
+  return path.join(stitchedRoot, relativePath);
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function createVerificationCode() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function getTransporter() {
+  const host = process.env.SMTP_HOST;
+  const portValue = Number(process.env.SMTP_PORT || 587);
+  const secure = String(process.env.SMTP_SECURE || "false").toLowerCase() === "true";
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!host || !user || !pass || pass === "replace-with-app-password") {
+    return null;
+  }
+
+  return nodemailer.createTransport({
+    host,
+    port: portValue,
+    secure,
+    auth: {
+      user,
+      pass,
+    },
+  });
+}
+
+app.get("/", (_req, res) => {
+  res.sendFile(resolvePage(path.join("home", "code.html")));
+});
+
+app.get("/home", (_req, res) => {
+  res.sendFile(resolvePage(path.join("home", "code.html")));
+});
+
+app.get("/markets", (_req, res) => {
+  res.sendFile(resolvePage(path.join("markets", "code.html")));
+});
+
+app.get("/revenue", (_req, res) => {
+  res.sendFile(resolvePage(path.join("revenue", "code.html")));
+});
+
+app.get("/crm", (_req, res) => {
+  res.sendFile(resolvePage(path.join("crm", "code.html")));
+});
+
+app.get("/portfolio", (_req, res) => {
+  res.sendFile(resolvePage(path.join("portfolio", "code.html")));
+});
+
+app.get("/profile", (_req, res) => {
+  res.sendFile(resolvePage(path.join("profile", "code.html")));
+});
+
+app.get("/settings", (_req, res) => {
+  res.sendFile(resolvePage(path.join("settings", "code.html")));
+});
+
+app.get("/sign-in", (_req, res) => {
+  res.sendFile(resolvePage(path.join("sign_in", "code.html")));
+});
+
+app.get("/onboarding/identity", (_req, res) => {
+  res.sendFile(resolvePage(path.join("onboarding_identity", "code.html")));
+});
+
+app.get("/onboarding/preferences", (_req, res) => {
+  res.sendFile(resolvePage(path.join("onboarding_preferences", "code.html")));
+});
+
+app.get("/onboarding/account-setup", (_req, res) => {
+  res.sendFile(resolvePage(path.join("onboarding_account_setup", "code.html")));
+});
+
+app.get("/onboarding/final-review", (_req, res) => {
+  res.sendFile(resolvePage(path.join("onboarding_final_review", "code.html")));
+});
+
+app.get("/api/clerk-status", (_req, res) => {
+  const publishable = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
+  const secret = process.env.CLERK_SECRET_KEY || "";
+
+  res.json({
+    publishableConfigured: Boolean(publishable),
+    secretConfigured: Boolean(secret),
+    publishableKeyPreview: publishable ? `${publishable.slice(0, 14)}...` : "missing",
+  });
+});
+
+app.get("/api/crm-retention", (_req, res) => {
+  res.json({
+    monthlyRetentionRate: 97.3,
+    churnRate: 2.7,
+    saveRateAfterIntervention: 44.1,
+    topRiskDrivers: [
+      { label: "Slow KYC completion", weight: 37 },
+      { label: "Unresolved payment disputes", weight: 31 },
+      { label: "Low first-week product adoption", weight: 22 },
+      { label: "Support response delays", weight: 10 }
+    ],
+    retentionPrograms: [
+      "Automated 7-day onboarding coaching",
+      "Priority callback lane for high-value account issues",
+      "Fee-waiver recovery offers for churn-risk cohorts"
+    ]
+  });
+});
+
+app.post("/api/send-verification", async (req, res) => {
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  if (!validEmail(email)) {
+    return res.status(400).json({ ok: false, message: "Provide a valid email address." });
+  }
+
+  const code = createVerificationCode();
+  verificationStore.set(email, {
+    code,
+    expiresAt: Date.now() + 10 * 60 * 1000,
+  });
+
+  const from = process.env.MAIL_FROM || "2023.ved.joshi@ves.ac.in";
+  const appBaseUrl = process.env.APP_BASE_URL || `http://localhost:${port}`;
+
+  const mailHtml = `
+    <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #102724;">
+      <h2>FinBridge Verification Code</h2>
+      <p>Your one-time verification code is:</p>
+      <p style="font-size: 28px; font-weight: 700; letter-spacing: 3px;">${code}</p>
+      <p>This code expires in 10 minutes.</p>
+      <p>Requested from: ${appBaseUrl}</p>
+    </div>
+  `;
+
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.log(`[demo-mail] Verification email requested for ${email}. Code: ${code}`);
+    return res.json({
+      ok: true,
+      message: "SMTP not configured yet. Demo mode logged the verification code on the server.",
+      demoMode: true,
+    });
+  }
+
+  try {
+    await transporter.sendMail({
+      from,
+      to: email,
+      subject: "FinBridge Account Verification",
+      html: mailHtml,
+    });
+
+    return res.json({
+      ok: true,
+      message: `Verification email sent from ${from} to ${email}.`,
+      demoMode: false,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      ok: false,
+      message: "Unable to send verification email. Check SMTP credentials.",
+      error: String(error?.message || error),
+    });
+  }
+});
+
+app.post("/api/verify-code", (req, res) => {
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const code = String(req.body?.code || "").trim();
+
+  if (!validEmail(email) || !/^\d{6}$/.test(code)) {
+    return res.status(400).json({ ok: false, message: "Email or code format is invalid." });
+  }
+
+  const saved = verificationStore.get(email);
+  if (!saved) {
+    return res.status(404).json({ ok: false, message: "No verification request found for this email." });
+  }
+
+  if (Date.now() > saved.expiresAt) {
+    verificationStore.delete(email);
+    return res.status(410).json({ ok: false, message: "Code expired. Request a new one." });
+  }
+
+  if (saved.code !== code) {
+    return res.status(401).json({ ok: false, message: "Incorrect verification code." });
+  }
+
+  verificationStore.delete(email);
+  return res.json({ ok: true, message: "Email verification successful." });
+});
+
+app.listen(port, () => {
+  console.log(`FinBridge stitched site running at http://localhost:${port}`);
+});

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Reserve - Identity Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "tertiary": "#000000",
+                    "primary-container": "#0d1c32",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#ffdea5",
+                    "outline-variant": "#c5c6cd",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed": "#a6f2d1",
+                    "secondary": "#775a19",
+                    "on-secondary-container": "#785a1a",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#515f78",
+                    "tertiary-fixed-dim": "#8bd6b6",
+                    "on-primary-fixed": "#0d1c32",
+                    "on-background": "#191c1d",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#39475f",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#002116",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-container": "#479175",
+                    "outline": "#75777e",
+                    "on-surface": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#002116",
+                    "on-primary-container": "#76849f",
+                    "inverse-primary": "#b9c7e4",
+                    "primary": "#000000",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-secondary-fixed": "#261900",
+                    "secondary-container": "#fed488",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering {
+            background: linear-gradient(180deg, #f8f9fa 0%, #f3f4f5 100%);
+        }
+        .bg-shift-tonal {
+            background-color: #f3f4f5;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-center h-20 px-8 w-full mx-auto max-w-screen-2xl">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 font-headline uppercase">
+                Sovereign Reserve
+            </div>
+<div class="hidden md:flex items-center gap-x-8">
+<a class="text-slate-500 dark:text-slate-400 font-medium font-['Inter'] tracking-tight hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer active:opacity-70 transition-all" href="#">Support</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium font-['Inter'] tracking-tight hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer active:opacity-70 transition-all" href="#">Security</a>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-md text-sm font-semibold hover:opacity-90 transition-all active:scale-95">
+                    Save &amp; Exit
+                </button>
+</div>
+</div>
+</nav>
+<div class="flex pt-20 min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 bg-slate-50 dark:bg-slate-900 flex flex-col py-10 px-6 gap-y-8 sticky top-20 border-r-0">
+<div class="flex flex-col gap-1 px-2 mb-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-100 font-headline">Onboarding</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/70 font-label">Verification Phase</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-y-2">
+<!-- Step 1: Identity (Active) -->
+<div class="bg-white dark:bg-slate-950 text-slate-900 dark:text-white font-bold shadow-sm flex items-center gap-x-4 p-4 rounded-lg cursor-pointer scale-98 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Identity</span>
+</div>
+<!-- Step 2: Preferences -->
+<div class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-x-4 p-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer scale-98 duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Preferences</span>
+</div>
+<!-- Step 3: Account -->
+<div class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-x-4 p-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer scale-98 duration-200">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Account</span>
+</div>
+<!-- Step 4: Review -->
+<div class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-x-4 p-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer scale-98 duration-200">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Review</span>
+</div>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl text-white">
+<p class="text-[11px] font-label uppercase tracking-wider mb-2 opacity-70 text-on-primary-container">Need Assistance?</p>
+<button class="w-full text-left text-sm font-bold flex items-center justify-between group">
+                    Contact Advisor
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 bg-surface min-h-screen px-12 py-16 max-w-5xl">
+<header class="mb-16">
+<div class="inline-block px-3 py-1 mb-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest">
+                    Step 1 of 4
+                </div>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4">Identity Verification</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    To maintain the highest level of institutional security and regulatory compliance, please provide your legal credentials. Your data is encrypted and stored in sovereign silos.
+                </p>
+</header>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Personal Details Form -->
+<div class="col-span-12 lg:col-span-7 space-y-10 bg-surface-container-lowest p-10 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.04)]">
+<div class="grid grid-cols-2 gap-x-8 gap-y-10">
+<div class="col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2 font-label">Legal Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface placeholder:text-outline/50" placeholder="As it appears on your passport" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2 font-label">Date of Birth</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface" type="date"/>
+</div>
+<div class="col-span-1">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2 font-label">Tax ID / SSN</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface placeholder:text-outline/50" placeholder="•••-••-••••" type="password"/>
+</div>
+<div class="col-span-2 pt-4">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-6 font-label">Primary Residence</label>
+<div class="space-y-6">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface placeholder:text-outline/50" placeholder="Street Address" type="text"/>
+<div class="grid grid-cols-2 gap-8">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface placeholder:text-outline/50" placeholder="City" type="text"/>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-secondary transition-all outline-none text-on-surface placeholder:text-outline/50" placeholder="Country" type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Document Upload & Trust -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-8">
+<!-- Secure Upload Card -->
+<div class="bg-surface-container p-8 rounded-xl flex flex-col items-center text-center group cursor-pointer border-2 border-dashed border-outline-variant hover:border-secondary transition-colors">
+<div class="h-16 w-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface mb-2 font-headline uppercase tracking-tight">Government ID Upload</h3>
+<p class="text-xs text-on-surface-variant mb-6">PDF, JPEG or PNG (Max 10MB). Ensure all four corners are visible.</p>
+<button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-white transition-all">
+                            Select Document
+                        </button>
+</div>
+<!-- Privacy Assurance -->
+<div class="bg-primary-container p-8 rounded-xl text-on-primary-container relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">verified_user</span>
+<span class="text-[11px] font-bold uppercase tracking-widest text-secondary-fixed">Sovereign Privacy Vault</span>
+</div>
+<p class="text-sm leading-relaxed mb-6">
+                                Your personal data is protected by AES-256 military-grade encryption and is only accessible by verified compliance officers.
+                            </p>
+<div class="flex items-center gap-4">
+<img class="h-8 grayscale brightness-200 opacity-50" data-alt="Official FIPS 140-2 security compliance certification logo in monochrome white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa-6_DcgOSuB9o2DM6iBLJeV5zqQQPELDMpjq-pu7TSsI2dbOM9i81bbHImlYX1fcz3_m9nvqBC0Rip6smUebCBBMrcFiwY_zx7oDnlt2ur-lIRVNe7BXN2xMOvpj5hJFCJjUhZoJY6Oi75W9AIrxapWvAmx1EdvZHbd5NvsrPoGoMaVY3RZRf3UYcfPfDLriO4uDurYuJCmYy8vEpft-kLuu_rWqwRGUrfYXyGCPX0BE5FyNhpCsQea0nXCucUBK2djT08jNQUzA5"/>
+<img class="h-8 grayscale brightness-200 opacity-50" data-alt="ISO 27001 Information Security Management certification logo in monochrome white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_oQC41hqWSO9OIiU-lV2T3Lk6bkhbhkWdvW8u7nbMsAbgr9CR5cTx6mMAYbKwNH1fHiTRXE3QhvI54nt7sEteA1apXDZqq2uFEj5PVksTbw0l2XRFanhAZiZ6V0gH0FE-wyi4fxibKRFBV2l1hmmZ2SsbJSnc5jcUTQG29uYGTT0lWQ1yXTfT5y3c-ul2oiqg0tkpe2_rHG-Audv5tjvfl8Hh31_WDOcMGRJgrpdo0325p6uFsazD5c9EUh4gWqnwBTvePiB0IrFs"/>
+</div>
+</div>
+<!-- Decorative glow -->
+<div class="absolute -bottom-12 -right-12 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<footer class="mt-16 pt-10 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="text-xs font-medium">End-to-end Encrypted Session</span>
+</div>
+<div class="flex gap-4">
+<a class="px-8 py-3 text-sm font-bold uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors" href="/sign-in">
+                        Back
+                    </a>
+<a class="bg-primary text-on-primary px-10 py-3 rounded text-sm font-bold uppercase tracking-widest hover:opacity-90 shadow-lg active:scale-95 transition-all" href="/onboarding/preferences">
+                        Continue to Preferences
+                    </a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Responsive Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md px-6 py-4 flex justify-between items-center z-50">
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter mt-1">Identity</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter mt-1">Asset</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter mt-1">Review</span>
+</div>
+</nav>
+<script src="/onboarding-guard.js"></script>
+</body></html>

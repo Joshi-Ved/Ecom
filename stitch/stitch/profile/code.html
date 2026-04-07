@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0d1c32",
+                    "on-secondary-container": "#785a1a",
+                    "secondary": "#775a19",
+                    "outline-variant": "#c5c6cd",
+                    "on-surface-variant": "#44474d",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#b9c7e4",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "on-tertiary-container": "#479175",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#75777e",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-tint": "#515f78",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed": "#002116",
+                    "tertiary-container": "#002116",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#ffdea5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#39475f",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#0d1c32",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#8bd6b6",
+                    "secondary-container": "#fed488",
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-surface": "#191c1d",
+                    "primary": "#000000",
+                    "on-primary-container": "#76849f",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#a6f2d1",
+                    "primary-fixed": "#d6e3ff",
+                    "on-secondary-fixed": "#261900",
+                    "tertiary": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering-no-borders {
+            border: none !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-950 dark:text-white uppercase">Modern Estate</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors duration-200 ease-in-out font-sans tracking-tight" href="#">Markets</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors duration-200 ease-in-out font-sans tracking-tight" href="#">Portfolio</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors duration-200 ease-in-out font-sans tracking-tight" href="#">CRM</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a senior wealth management advisor in a sharp suit with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjxJG83ZjWEy78LfqOmSwa0srX2izMsj8VKh5qe8S9P7VKU9gszg0GzWPhNyiLSfk54YzMP2mMBH0qr2RvGCBneULTcWR8PbINYEfYyVecqbjXxdShggdKCKvLdS2A7WkvC4KxUOJtUsXCLjieJE1XGoL01z0eVcFf8TevVzm96DAjOrZAIdTRB_83VYn7PHG5qDjJ_oLMRt_EFx-UMgnxDFsMkIfWGe6tJ8INn8f6RxlG9amyWANiD7jsxg8KrnzfplTeuarMe3Q-"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-16">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-16 bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 gap-2 tonal-layering-no-borders">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">account_balance</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Institutional Suite</h2>
+<p class="text-[10px] uppercase tracking-widest font-semibold text-slate-500">Private Office</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Revenue</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Analytics</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-800 text-slate-950 dark:text-white rounded-md px-4 py-2 shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Customers</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Audit</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1">
+<button class="w-full bg-primary text-on-primary py-3 rounded-md uppercase text-[10px] tracking-widest font-bold mb-4">New Report</button>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="uppercase text-[10px] tracking-widest font-semibold">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12 flex justify-between items-end">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-secondary-container bg-secondary-fixed px-2 py-1 rounded-sm mb-4 inline-block">Institutional Profile</span>
+<h1 class="text-4xl font-bold tracking-tighter text-on-surface">Alexander Vance</h1>
+<p class="text-on-surface-variant mt-2 text-lg">Senior Portfolio Director · ID: AE-94021</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-4 py-2 rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="uppercase text-[10px] tracking-widest font-bold">Tier 1 Security</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-md font-medium text-sm hover:bg-surface-container-high transition-colors">Edit Profile</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Profile Identity Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-6 ring-4 ring-secondary-fixed/30 ring-offset-4 ring-offset-white">
+<img alt="Alexander Vance" class="w-full h-full object-cover" data-alt="professional portrait of a man with salt and pepper hair in a black turtleneck against a minimalist grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz8GW8K2TdW5L4aJVB7unrI5dWJ5vbiaLBUBX__4YCO-MkoDJCj9L-wWwo_7zIcVUypBrbK2NjYnYQPgSCZ01oTBtbqHHVOmRg3KZnxz_wEI7XjebqX5o4_3rXimzzuPz6HJyKLNnm1FJ385wyv-QAtEQi0dmxPvYBXjNApt_QIpoEp7xvjhAFPS1uV527wqZGs7AY26F0-2WPfUdDIf0Z-ThMJ0HkS4rapD5Kae1KSkJ-bCORICYOYm6JnScemqseIyNpV525hdD-"/>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Personal Information</h3>
+<div class="w-full mt-8 space-y-4 text-left">
+<div class="pb-4 border-b border-outline-variant/30">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Email Address</label>
+<span class="text-sm font-medium">a.vance@modernestate.priv</span>
+</div>
+<div class="pb-4 border-b border-outline-variant/30">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Phone Number</label>
+<span class="text-sm font-medium">+1 (212) 555-0198</span>
+</div>
+<div class="pb-4">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Office Location</label>
+<span class="text-sm font-medium">Manhattan East, Suite 400</span>
+</div>
+</div>
+</div>
+<!-- Security & Linked Accounts -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Security Status Section -->
+<div class="bg-primary-container p-8 rounded-xl text-white relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary-fixed">security</span>
+<h3 class="text-lg font-bold tracking-tight">Security &amp; Access Control</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-white/10 backdrop-blur-md p-6 rounded-lg border border-white/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">key</span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary-fixed">Active</span>
+</div>
+<h4 class="font-bold text-sm">Hardware Token MFA</h4>
+<p class="text-xs text-on-primary-container mt-1">Last used: 2 hours ago via YubiKey</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-6 rounded-lg border border-white/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">fingerprint</span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary-fixed">Active</span>
+</div>
+<h4 class="font-bold text-sm">Biometric Authentication</h4>
+<p class="text-xs text-on-primary-container mt-1">FaceID &amp; TouchID enabled</p>
+</div>
+</div>
+</div>
+<!-- Subtle Tonal Luminescence Background -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-fixed/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+</div>
+<!-- Linked Accounts Grid -->
+<div class="grid grid-cols-2 gap-8">
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-xs uppercase tracking-[0.2em] font-bold text-on-surface-variant mb-6">Linked Institutions</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-secondary-container">account_balance_wallet</span>
+<span class="text-sm font-semibold">Goldman Sachs Private</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-secondary-container">show_chart</span>
+<span class="text-sm font-semibold">Morgan Stanley Wealth</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-xs uppercase tracking-[0.2em] font-bold text-on-surface-variant mb-6">Digital Assets</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-secondary-container">currency_bitcoin</span>
+<span class="text-sm font-semibold">Cold Storage Ledger</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-secondary-container">lock</span>
+<span class="text-sm font-semibold">Vault 0x...8a21</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Tables Section -->
+<div class="col-span-12 space-y-8 mt-4">
+<div class="bg-white rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] overflow-hidden">
+<div class="px-8 py-6 bg-surface-container-low flex justify-between items-center">
+<h3 class="text-lg font-bold tracking-tight">Recent Activity</h3>
+<button class="text-[10px] uppercase tracking-widest font-bold text-primary flex items-center gap-2">
+                                    Full Audit Log <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Transaction/Action</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Method</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Date &amp; Time</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">outbound</span>
+</div>
+<span class="font-medium text-sm">Institutional Transfer - GS</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Wire Transfer</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 24, 2023 · 14:22 EST</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-tertiary-container/10 text-on-tertiary-container text-[10px] font-bold uppercase rounded">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-sm">vpn_key</span>
+</div>
+<span class="font-medium text-sm">API Key Rotation</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Security Panel</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 23, 2023 · 09:15 EST</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-tertiary-container/10 text-on-tertiary-container text-[10px] font-bold uppercase rounded">Verified</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-error-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container text-sm">lock_person</span>
+</div>
+<span class="font-medium text-sm">Login Attempt Blocked</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Unauthorized Device</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 22, 2023 · 22:10 EST</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-error-container/10 text-on-error-container text-[10px] font-bold uppercase rounded">Blocked</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Login History Table -->
+<div class="bg-white rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] overflow-hidden">
+<div class="px-8 py-6 bg-surface-container-low">
+<h3 class="text-lg font-bold tracking-tight">Login History &amp; Session Management</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Device / Browser</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Location</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">IP Address</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">laptop_mac</span>
+<div>
+<p class="text-sm font-semibold">MacBook Pro 16"</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Chrome · macOS</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">New York, USA</td>
+<td class="px-8 py-5 text-sm font-mono">192.168.1.45</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase text-on-tertiary-container">Current Session</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">smartphone</span>
+<div>
+<p class="text-sm font-semibold">iPhone 15 Pro</p>
+<p class="text-[10px] text-on-surface-variant uppercase">FinBridge App · iOS</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">London, UK</td>
+<td class="px-8 py-5 text-sm font-mono">82.145.2.19</td>
+<td class="px-8 py-5">
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Logged Out</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Institutional Disclaimer -->
+<footer class="mt-24 pt-12 border-t border-outline-variant/30 text-center space-y-4 pb-12">
+<p class="text-[10px] uppercase tracking-[0.3em] font-bold text-on-surface-variant">FinBridge Institutional Suite · Private Wealth Network</p>
+<p class="text-[10px] text-outline max-w-2xl mx-auto leading-relaxed">
+                        This profile is managed under the Institutional Security Protocol. All actions are logged and encrypted. Access to linked accounts is subject to the terms of service of each participating institution. Modern Estate and FinBridge are trademarks of Global Assets Management Inc.
+                    </p>
+</footer>
+</div>
+</main>
+</div>
+</body></html>
