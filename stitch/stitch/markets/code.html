@@ -89,11 +89,11 @@
 <!-- TopNavBar -->
 <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-full shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
 <div class="flex items-center gap-12">
-<span class="text-xl font-bold tracking-tighter text-slate-950 dark:text-white">Modern Estate</span>
+<a class="text-xl font-bold tracking-tighter text-slate-950 dark:text-white" href="/home">FinBridge</a>
 <div class="hidden md:flex gap-8 items-center h-full">
-<a class="text-slate-950 dark:text-white border-b-2 border-amber-500 pb-1 font-sans tracking-tight duration-200 ease-in-out" href="#">Markets</a>
-<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="#">Portfolio</a>
-<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="#">CRM</a>
+<a class="text-slate-950 dark:text-white border-b-2 border-amber-500 pb-1 font-sans tracking-tight duration-200 ease-in-out" href="/analytics">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/portfolio">Portfolio</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/customers">Customers</a>
 </div>
 </div>
 <div class="flex items-center gap-6">
@@ -115,22 +115,22 @@
 <aside class="hidden md:flex h-screen w-64 fixed left-0 top-16 bg-slate-50 dark:bg-slate-900 flex-col py-6 px-4 gap-2 transition-all duration-200 tonal-layering-no-borders">
 <div class="mb-6 px-4">
 <p class="uppercase text-[10px] tracking-widest font-semibold text-slate-500 mb-4">Institutional Suite</p>
-<div class="flex items-center gap-3 bg-white dark:bg-slate-800 text-slate-950 dark:text-white rounded-md px-4 py-2 shadow-sm">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 rounded-md px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="/home">
 <span class="material-symbols-outlined">dashboard</span>
 <span class="text-sm font-medium">Overview</span>
-</div>
-<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer">
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="/revenue">
 <span class="material-symbols-outlined">payments</span>
 <span class="text-sm">Revenue</span>
-</div>
-<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer">
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-800 text-slate-950 dark:text-white px-4 py-2 rounded-md shadow-sm transition-all duration-200" href="/analytics">
 <span class="material-symbols-outlined">monitoring</span>
 <span class="text-sm">Analytics</span>
-</div>
-<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer">
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="/customers">
 <span class="material-symbols-outlined">group</span>
 <span class="text-sm">Customers</span>
-</div>
+</a>
 <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer">
 <span class="material-symbols-outlined">receipt_long</span>
 <span class="text-sm">Audit</span>
@@ -382,19 +382,19 @@
 </div>
 <!-- BottomNavBar (Mobile Only) -->
 <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 flex justify-around items-center h-16 z-50">
-<a class="flex flex-col items-center gap-1 text-amber-500" href="#">
+<a class="flex flex-col items-center gap-1 text-amber-500" href="/analytics">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-[10px] font-bold">Markets</span>
 </a>
-<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/portfolio">
 <span class="material-symbols-outlined">account_balance_wallet</span>
 <span class="text-[10px]">Portfolio</span>
 </a>
-<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/customers">
 <span class="material-symbols-outlined">analytics</span>
 <span class="text-[10px]">Insights</span>
 </a>
-<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/settings">
 <span class="material-symbols-outlined">person</span>
 <span class="text-[10px]">Account</span>
 </a>

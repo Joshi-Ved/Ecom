@@ -63,11 +63,19 @@ app.get("/markets", (_req, res) => {
   res.sendFile(resolvePage(path.join("markets", "code.html")));
 });
 
+app.get("/analytics", (_req, res) => {
+  res.sendFile(resolvePage(path.join("markets", "code.html")));
+});
+
 app.get("/revenue", (_req, res) => {
   res.sendFile(resolvePage(path.join("revenue", "code.html")));
 });
 
 app.get("/crm", (_req, res) => {
+  res.sendFile(resolvePage(path.join("crm", "code.html")));
+});
+
+app.get("/customers", (_req, res) => {
   res.sendFile(resolvePage(path.join("crm", "code.html")));
 });
 
