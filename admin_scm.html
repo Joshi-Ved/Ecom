@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin SCM | FinBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    if (sessionStorage.getItem('finbridgeAdmin') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand-wrap">
+        <div class="logo">FB</div>
+        <div class="brand-text">
+          <p class="eyebrow">Enterprise</p>
+          <h1>Admin Operations</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="admin.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="admin_analytics.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Analytics
+        </a>
+        <a href="admin_crm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          CRM
+        </a>
+        <a href="admin_scm.html" class="active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          SCM
+        </a>
+        <a href="#" id="logoutBtn" class="btn-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout admin-layout">
+    <section class="admin-main-panel">
+      <!-- TOP KPI ROW -->
+      <div class="db-top-row">
+        <div class="card elevated">
+          <p class="eyebrow">Reliability</p>
+          <strong>99.98%</strong>
+          <span>API Uptime</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Speed</p>
+          <strong>&lt; 2 Days</strong>
+          <span>Delivery SLA</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Output</p>
+          <strong>14,200</strong>
+          <span>Dispatched/mo</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Inventory</p>
+          <strong>94%</strong>
+          <span>Stock Health</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Risk</p>
+          <strong>Low</strong>
+          <span>Vendor Rating</span>
+        </div>
+      </div>
+
+      <!-- MAIN DATA GRID -->
+      <div class="db-main-grid">
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Fulfillment</p>
+            <h3>Fulfillment Flow</h3>
+          </div>
+          <div class="bars">
+            <div class="bar-item"><label>North America</label><div class="bar-track"><span class="bar-fill scm" style="width: 85%"></span></div><small>Active</small></div>
+            <div class="bar-item"><label>European Union</label><div class="bar-track"><span class="bar-fill scm" style="width: 78%"></span></div><small>Stable</small></div>
+            <div class="bar-item"><label>Asia Pacific</label><div class="bar-track"><span class="bar-fill scm" style="width: 42%"></span></div><small>Nearing Cap</small></div>
+            <div class="bar-item"><label>LATAM</label><div class="bar-track"><span class="bar-fill scm" style="width: 15%"></span></div><small>Emerging</small></div>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Logic</p>
+            <h3>Node Performance</h3>
+          </div>
+          <p>Real-time status of critical backend providers.</p>
+          <div class="strategy-grid" style="margin-top: 1rem;">
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Identity KYC</h5><p>AWS Multi-Region.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">65%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Payment Gates </h5><p>3-Way Load Balance.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">250ms</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Manufacturing</h5><p>Secondary line active.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">Ready</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Stock</p>
+            <h3>Inventory Reserves</h3>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width: 0;">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>On Hand</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Titanium Pro</td><td>4,200</td><td><span class="pill">Healthy</span></td></tr>
+                <tr><td>Plastic Base</td><td>12,400</td><td><span class="pill">Healthy</span></td></tr>
+                <tr><td>Envelopes</td><td>850</td><td><span class="eyebrow danger" style="font-size: 0.7rem;">Low Stock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Scorecard</p>
+            <h3>Vendor Reliability</h3>
+          </div>
+          <div class="strategy-grid">
+            <article>
+              <h5 style="display: flex; justify-content: space-between;">Gemalto <span>9.8 / 10</span></h5>
+              <p>Top-tier manufacturing partner with 0% defect rate this quarter.</p>
+            </article>
+            <article>
+              <h5 style="display: flex; justify-content: space-between;">Onfido <span>9.5 / 10</span></h5>
+              <p>Critical KYC provider. Occasional latency in SEA region noted.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ALERTS SIDEBAR -->
+    <aside class="alerts-sidebar">
+      <div class="admin-head">
+        <p class="eyebrow danger">Live Signals</p>
+        <h3>Critical Intel</h3>
+      </div>
+      
+      <div class="alert-feed">
+        <article class="alert-card critical">
+          <header class="alert-header">
+            <span class="alert-badge">Ticket Raised</span>
+            <span class="alert-time">2m ago</span>
+          </header>
+          <strong class="alert-title">User: Michael Reid (Private Office)</strong>
+          <p class="alert-msg">"Wire transfer of $250k is stuck in 'Processing' state. Need immediate assistance."</p>
+          <button class="alert-btn action">Escalate to Tier 3</button>
+        </article>
+ 
+        <article class="alert-card warning">
+          <header class="alert-header">
+            <span class="alert-badge">1-Star Review</span>
+            <span class="alert-time">14m ago</span>
+          </header>
+          <strong class="alert-title">iOS App Store (v2.4.1)</strong>
+          <p class="alert-msg">"App freezes completely during identity verification. I cannot scan my ID. Unusable."</p>
+          <button class="alert-btn action">Route to QA</button>
+        </article>
+ 
+        <article class="alert-card info">
+          <header class="alert-header">
+            <span class="alert-badge">System Notice</span>
+            <span class="alert-time">1h ago</span>
+          </header>
+          <strong class="alert-title">Vendor: Card Manufacturer API</strong>
+          <p class="alert-msg">API latency spike resolved. SLA is back strictly under 100ms.</p>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('finbridgeAdmin');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

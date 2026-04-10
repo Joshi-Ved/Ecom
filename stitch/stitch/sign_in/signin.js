@@ -56,6 +56,9 @@ function bindLoginForm() {
     })
       .then((result) => {
         createSession(result.user);
+        if (result.user.role === 'Admin') {
+          sessionStorage.setItem('finbridgeAdmin', 'true');
+        }
         setMessage("loginMessage", `Welcome ${result.user.fullName}. Redirecting...`, true);
         setTimeout(() => {
           window.location.href = result.user.defaultRoute || "/home";

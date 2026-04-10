@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CRM | FinBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    if (sessionStorage.getItem('finbridgeAdmin') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand-wrap">
+        <div class="logo">FB</div>
+        <div class="brand-text">
+          <p class="eyebrow">Enterprise</p>
+          <h1>Admin CRM</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="admin.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="admin_analytics.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Analytics
+        </a>
+        <a href="admin_crm.html" class="active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          CRM
+        </a>
+        <a href="admin_scm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          SCM
+        </a>
+        <a href="#" id="logoutBtn" class="btn-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout admin-layout">
+    <section class="admin-main-panel">
+      <!-- TOP KPI ROW -->
+      <div class="db-top-row">
+        <div class="card elevated">
+          <p class="eyebrow">Volume</p>
+          <strong>1,284</strong>
+          <span>Signals/30d</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Automation</p>
+          <strong>88%</strong>
+          <span>Tag Accuracy</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Efficiency</p>
+          <strong>41%</strong>
+          <span>Res. Reduction</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Satisfaction</p>
+          <strong>4.8/5</strong>
+          <span>CSAT Score</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Loyalty</p>
+          <strong>1.2%</strong>
+          <span>Churn Rate</span>
+        </div>
+      </div>
+
+      <!-- MAIN DATA GRID -->
+      <div class="db-main-grid">
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Clustering</p>
+            <h3>Complaint Archetypes</h3>
+          </div>
+          <div class="bars">
+            <div class="bar-item"><label>Payment delays</label><div class="bar-track"><span class="bar-fill crm" style="width: 55%"></span></div><small>702</small></div>
+            <div class="bar-item"><label>KYC issues</label><div class="bar-track"><span class="bar-fill crm" style="width: 17%"></span></div><small>221</small></div>
+            <div class="bar-item"><label>Onboarding</label><div class="bar-track"><span class="bar-fill crm" style="width: 13%"></span></div><small>173</small></div>
+            <div class="bar-item"><label>Features</label><div class="bar-track"><span class="bar-fill crm" style="width: 10%"></span></div><small>124</small></div>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Segmentation</p>
+            <h3>Customer Personas</h3>
+          </div>
+          <div class="strategy-grid">
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Retail Standard</h5><p>High-volume, low ticket.</p></div>
+              <strong style="color: var(--accent-2); font-family: Sora;">64%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Corporate Pro</h5><p>Enterprise API users.</p></div>
+              <strong style="color: var(--accent-2); font-family: Sora;">22%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Private Office</h5><p>Ultra-high-net-worth.</p></div>
+              <strong style="color: var(--accent-2); font-family: Sora;">14%</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Action Loop</p>
+            <h3>Deployment Impact</h3>
+          </div>
+          <p>How CRM signals translate to product infrastructure.</p>
+          <div class="action-list">
+            <ul>
+              <li><strong>Flag:</strong> Payment delays exceeded 2s threshold.</li>
+              <li><strong>Fix:</strong> Load-balanced transaction routing.</li>
+              <li><strong>Result:</strong> 38% drop in relevant tickets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Support</p>
+            <h3>Incident Metrics</h3>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width: 0;">
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Avg. Wait</th>
+                  <th>Solv%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>In-App Chat</td><td>45s</td><td>94%</td></tr>
+                <tr><td>Email</td><td>2h</td><td>87%</td></tr>
+                <tr><td>Phone</td><td>3m</td><td>81%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS SIDEBAR -->
+    <aside class="alerts-sidebar">
+      <div class="admin-head">
+        <p class="eyebrow danger">Live Signals</p>
+        <h3>Critical Intel</h3>
+      </div>
+      
+      <div class="alert-feed">
+        <article class="alert-card critical">
+          <header class="alert-header">
+            <span class="alert-badge">Ticket Raised</span>
+            <span class="alert-time">2m ago</span>
+          </header>
+          <strong class="alert-title">User: Michael Reid (Private Office)</strong>
+          <p class="alert-msg">"Wire transfer of $250k is stuck in 'Processing' state. Need immediate assistance."</p>
+          <button class="alert-btn action">Escalate to Tier 3</button>
+        </article>
+
+        <article class="alert-card warning">
+          <header class="alert-header">
+            <span class="alert-badge">1-Star Review</span>
+            <span class="alert-time">14m ago</span>
+          </header>
+          <strong class="alert-title">iOS App Store (v2.4.1)</strong>
+          <p class="alert-msg">"App freezes completely during identity verification. I cannot scan my ID. Unusable."</p>
+          <button class="alert-btn action">Route to QA</button>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('finbridgeAdmin');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

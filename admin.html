@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Launchpad | FinBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    if (sessionStorage.getItem('finbridgeAdmin') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand-wrap">
+        <div class="logo">FB</div>
+        <div class="brand-text">
+          <p class="eyebrow">Enterprise</p>
+          <h1>Admin Launchpad</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="admin.html" class="active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="admin_analytics.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Analytics
+        </a>
+        <a href="admin_crm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          CRM
+        </a>
+        <a href="admin_scm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          SCM
+        </a>
+        <a href="#" id="logoutBtn" class="btn-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout admin-layout">
+    <section class="admin-main-panel">
+      <div class="admin-head">
+        <p class="eyebrow">Command Center</p>
+        <h3>System Overview</h3>
+      </div>
+      
+      <div class="launcher-grid">
+        <article class="card launcher-card" onclick="window.location.href='admin_analytics.html'">
+          <h5>Analytics & Revenue</h5>
+          <p class="meta">$482k Total | +14.8%</p>
+          <p>Deeper insights into CAC, channel conversions, and subscription retention metrics.</p>
+        </article>
+        
+        <article class="card launcher-card" onclick="window.location.href='admin_crm.html'">
+          <h5>CRM Intelligence</h5>
+          <p class="meta">1,284 Signals | 88% Auto-Tag</p>
+          <p>AI-driven complaint clustering, sentiment analysis, and support ticket orchestration.</p>
+        </article>
+        
+        <article class="card launcher-card" onclick="window.location.href='admin_scm.html'">
+          <h5>SCM & Operations</h5>
+          <p class="meta">99.98% Uptime | < 2d SLA</p>
+          <p>Real-time logistics tracking, card fulfillment status, and API gateway health monitoring.</p>
+        </article>
+ 
+        <article class="card launcher-card special" onclick="window.open('http://localhost:3000/admin/revenue', '_blank')">
+          <h5 style="color: var(--accent-3)">Live Stitched App</h5>
+          <p>Open the live production instance for side-by-side verification and testing.</p>
+        </article>
+      </div>
+
+      <div class="admin-head" style="margin-top: 3rem;">
+        <p class="eyebrow">Integrity</p>
+        <h3>Security Infrastructure</h3>
+      </div>
+      <div class="card elevated security-grid">
+        <div class="security-notes">
+          <h5>Proactive Safeguards</h5>
+          <ul>
+            <li><strong>Data at Rest:</strong> AES-256-GCM hardware-level encryption.</li>
+            <li><strong>Passwords:</strong> Argon2id modern hashing with daily salt rotation.</li>
+            <li><strong>Auditability:</strong> SIEM-ready logs with automated anomaly triggers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS SIDEBAR -->
+    <aside class="alerts-sidebar">
+      <div class="admin-head">
+        <p class="eyebrow danger">Live Signals</p>
+        <h3>Critical Intel</h3>
+      </div>
+      
+      <div class="alert-feed">
+        
+        <article class="alert-card critical">
+          <header class="alert-header">
+            <span class="alert-badge">Ticket Raised</span>
+            <span class="alert-time">2m ago</span>
+          </header>
+          <strong class="alert-title">User: Michael Reid (Private Office)</strong>
+          <p class="alert-msg">"Wire transfer of $250k is stuck in 'Processing' state. Need immediate assistance."</p>
+          <button class="alert-btn action">Escalate to Tier 3</button>
+        </article>
+
+        <article class="alert-card warning">
+          <header class="alert-header">
+            <span class="alert-badge">1-Star Review</span>
+            <span class="alert-time">14m ago</span>
+          </header>
+          <strong class="alert-title">iOS App Store (v2.4.1)</strong>
+          <p class="alert-msg">"App freezes completely during identity verification. I cannot scan my ID. Unusable."</p>
+          <button class="alert-btn action">Route to QA</button>
+        </article>
+
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('finbridgeAdmin');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

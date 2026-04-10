@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Analytics | FinBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    if (sessionStorage.getItem('finbridgeAdmin') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand-wrap">
+        <div class="logo">FB</div>
+        <div class="brand-text">
+          <p class="eyebrow">Enterprise</p>
+          <h1>Admin Analytics</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="admin.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="admin_analytics.html" class="active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Analytics
+        </a>
+        <a href="admin_crm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          CRM
+        </a>
+        <a href="admin_scm.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          SCM
+        </a>
+        <a href="#" id="logoutBtn" class="btn-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout admin-layout">
+    <section class="admin-main-panel">
+      <!-- TOP KPI ROW -->
+      <div class="db-top-row">
+        <div class="card elevated">
+          <p class="eyebrow">Fiscal YTD</p>
+          <strong>$482,000</strong>
+          <span>Total Revenue</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Productivity</p>
+          <strong>31.2%</strong>
+          <span>Gross Margin</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Monetization</p>
+          <strong>$19.40</strong>
+          <span>ARPU</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Scale</p>
+          <strong>84.2k</strong>
+          <span>Active Users</span>
+        </div>
+        <div class="card elevated">
+          <p class="eyebrow">Loyalty</p>
+          <strong>68%</strong>
+          <span>Retention</span>
+        </div>
+      </div>
+
+      <!-- MAIN DATA GRID -->
+      <div class="db-main-grid">
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Financial Intel</p>
+            <h3>Revenue Mapping</h3>
+          </div>
+          <p>Blended model reducing dependency risk and stabilizing cash flow.</p>
+          <div class="revenue-split">
+            <div class="pie" aria-label="Revenue split chart"></div>
+            <ul>
+              <li><span class="dot sub"></span>Subscription: $184k (38%)</li>
+              <li><span class="dot txn"></span>Transaction Fee: $121k (25%)</li>
+              <li><span class="dot sales"></span>Sales Revenue: $82k (17%)</li>
+              <li><span class="dot affiliate"></span>Affiliate Revenue: $58k (12%)</li>
+              <li><span class="dot ads"></span>Advertising Revenue: $37k (8%)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Growth Engine</p>
+            <h3>Marketing Logic</h3>
+          </div>
+          <p>Omni-channel plan for global demand capture.</p>
+          <div class="strategy-grid">
+            <article><h5>1. Paid Search + Social</h5><p>Targeted budgeting & credit intent.</p></article>
+            <article><h5>2. SEO + Content</h5><p>Calculators & financial explainers.</p></article>
+            <article><h5>3. Referral Loop</h5><p>Reciprocal fee waivers.</p></article>
+            <article><h5>4. Partnerships</h5><p>Universities & community banks.</p></article>
+          </div>
+        </div>
+
+        <!-- NEW: USER GROWTH TREND CARD -->
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Adoption</p>
+            <h3>User Growth Trend</h3>
+          </div>
+          <p>Monthly new user registration trajectory (Past 6 Months).</p>
+          <div class="bars" style="margin-top: 1.5rem;">
+            <div class="bar-item"><label>Jun</label><div class="bar-track"><span class="bar-fill" style="width: 45%"></span></div><small>+3.2k</small></div>
+            <div class="bar-item"><label>Jul</label><div class="bar-track"><span class="bar-fill" style="width: 52%"></span></div><small>+3.8k</small></div>
+            <div class="bar-item"><label>Aug</label><div class="bar-track"><span class="bar-fill" style="width: 68%"></span></div><small>+4.5k</small></div>
+            <div class="bar-item"><label>Sep</label><div class="bar-track"><span class="bar-fill" style="width: 75%"></span></div><small>+5.1k</small></div>
+            <div class="bar-item"><label>Oct</label><div class="bar-track"><span class="bar-fill" style="width: 82%"></span></div><small>+5.9k</small></div>
+            <div class="bar-item"><label>Nov</label><div class="bar-track"><span class="bar-fill" style="width: 95%"></span></div><small>+6.8k</small></div>
+          </div>
+        </div>
+
+        <!-- NEW: REGIONAL BREAKDOWN CARD -->
+        <div class="card elevated">
+          <div class="card-header">
+            <p class="eyebrow">Geolocation</p>
+            <h3>Top Regions</h3>
+          </div>
+          <p>Top performing markets by transaction volume.</p>
+          <div class="strategy-grid">
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>North America</h5><p>Primary focus area.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">42%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>European Union</h5><p>High compliance tier.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">28%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Southeast Asia</h5><p>Rapidly emerging sector.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">18%</strong>
+            </article>
+            <article style="display: flex; justify-content: space-between; align-items: center;">
+              <div><h5>Rest of World</h5><p>Diverse long-tail leads.</p></div>
+              <strong style="color: var(--accent); font-family: Sora;">12%</strong>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM DATA TABLE -->
+      <div class="card elevated">
+        <div class="card-header">
+          <p class="eyebrow">Channel Spend</p>
+          <h3>Performance Metrics</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Spend</th>
+                <th>CTR / Open</th>
+                <th>Lead-Conv</th>
+                <th>Projected New Users</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Google + Meta Ads</td><td>$42k</td><td>3.1%</td><td>6.2%</td><td>1,240</td></tr>
+              <tr><td>SEO + Blog Content</td><td>$16k</td><td>4.8% organic CTR</td><td>4.1%</td><td>780</td></tr>
+              <tr><td>Referral Loop</td><td>$11k rewards</td><td>12.0% invite acceptance</td><td>8.7%</td><td>620</td></tr>
+              <tr><td>Partner Campaigns</td><td>$9k</td><td>5.4% click rate</td><td>7.3%</td><td>430</td></tr>
+              <tr><td>Email + Push Lifecycle</td><td>$4k</td><td>29.2% open</td><td>3.6%</td><td>260 reactivations</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ALERTS SIDEBAR -->
+    <aside class="alerts-sidebar">
+      <div class="admin-head">
+        <p class="eyebrow danger">Live Signals</p>
+        <h3>Critical Intel</h3>
+      </div>
+      
+      <div class="alert-feed">
+        <article class="alert-card critical">
+          <header class="alert-header">
+            <span class="alert-badge">Ticket Raised</span>
+            <span class="alert-time">2m ago</span>
+          </header>
+          <strong class="alert-title">User: Michael Reid (Private Office)</strong>
+          <p class="alert-msg">"Wire transfer of $250k is stuck in 'Processing' state. Need immediate assistance."</p>
+          <button class="alert-btn action">Escalate to Tier 3</button>
+        </article>
+ 
+        <article class="alert-card warning">
+          <header class="alert-header">
+            <span class="alert-badge">1-Star Review</span>
+            <span class="alert-time">14m ago</span>
+          </header>
+          <strong class="alert-title">iOS App Store (v2.4.1)</strong>
+          <p class="alert-msg">"App freezes completely during identity verification. I cannot scan my ID. Unusable."</p>
+          <button class="alert-btn action">Route to QA</button>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Basic pie chart setup for static analytics page
+    setTimeout(() => {
+      const pie = document.querySelector('.pie');
+      if (pie) pie.style.background = 'conic-gradient(#0d8f72 0% 38%, #1661a7 38% 63%, #f28f3b 63% 80%, #2d9e82 80% 92%, #cf5f2f 92% 100%)';
+    }, 100);
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('finbridgeAdmin');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

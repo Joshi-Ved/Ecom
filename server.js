@@ -16,6 +16,18 @@ const stitchedRoot = path.join(__dirname, "stitch", "stitch");
 const paymentRecords = [];
 const STATIC_USERS = [
   {
+    email: "admin@finbridge.com",
+    password: "admin123",
+    fullName: "System Admin",
+    role: "Admin",
+    onboardingCompleted: true,
+    defaultRoute: "/admin.html",
+    stats: {
+      portfolioValue: 0,
+      riskProfile: "N/A"
+    }
+  },
+  {
     email: "blankstar1233@gmail.com",
     password: "Demo@123",
     fullName: "Demo Portfolio User",
@@ -109,15 +121,23 @@ app.get("/analytics", (_req, res) => {
   res.sendFile(resolvePage(path.join("markets", "code.html")));
 });
 
-app.get("/revenue", (_req, res) => {
+// Admin Dashboard Static Routes
+app.get("/admin.html", (_req, res) => res.sendFile(path.join(__dirname, "admin.html")));
+app.get("/admin_analytics.html", (_req, res) => res.sendFile(path.join(__dirname, "admin_analytics.html")));
+app.get("/admin_crm.html", (_req, res) => res.sendFile(path.join(__dirname, "admin_crm.html")));
+app.get("/admin_scm.html", (_req, res) => res.sendFile(path.join(__dirname, "admin_scm.html")));
+app.get("/styles.css", (_req, res) => res.sendFile(path.join(__dirname, "styles.css")));
+app.get("/script.js", (_req, res) => res.sendFile(path.join(__dirname, "script.js")));
+
+app.get("/admin/revenue", (_req, res) => {
   res.sendFile(resolvePage(path.join("revenue", "code.html")));
 });
 
-app.get("/crm", (_req, res) => {
+app.get("/admin/crm", (_req, res) => {
   res.sendFile(resolvePage(path.join("crm", "code.html")));
 });
 
-app.get("/customers", (_req, res) => {
+app.get("/admin/customers", (_req, res) => {
   res.sendFile(resolvePage(path.join("crm", "code.html")));
 });
 

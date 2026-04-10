@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | FinBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; flex-direction: column; }
+    .login-container { max-width: 400px; width: 100%; padding: 2rem; z-index: 10; position: relative;}
+    .login-container h2 { margin-bottom: 0.5rem; }
+    .login-container form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;}
+    .login-container input { padding: 0.75rem; border: 1px solid #333; border-radius: 6px; background: rgba(0,0,0,0.2); color: white; width: 100%; box-sizing: border-box; }
+    .login-container label { font-size: 0.85rem; font-weight: 600; margin-bottom: -0.5rem; display: block; opacity: 0.8; }
+    .back-link { margin-top: 2rem; z-index: 10; position: relative; color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { opacity: 1; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="card login-container">
+    <h2>Admin Portal</h2>
+    <p class="eyebrow">Restricted Access</p>
+    <form id="adminLoginForm">
+      <label for="email">Admin Email</label>
+      <input id="email" type="email" placeholder="admin@finbridge.com" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="admin123" required />
+
+      <button class="btn primary" type="submit" style="margin-top: 1rem; width: 100%; justify-content: center;">Sign In</button>
+      <p id="loginError" style="color: #ff5c5c; font-size: 0.85rem; display: none; text-align: center; margin-top: 0.5rem;">Access denied. Invalid credentials.</p>
+    </form>
+    <p style="font-size: 0.75rem; opacity: 0.5; margin-top: 1.5rem; text-align: center;">Use admin@finbridge.com / admin123</p>
+  </div>
+  
+  <a href="index.html" class="back-link">← Back to Public Site</a>
+
+  <script>
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const pwd = document.getElementById('password').value.trim();
+      
+      // Hardcoded admin user credential check (Pseudo-authentication without backend)
+      if (email === 'admin@finbridge.com' && pwd === 'admin123') {
+        sessionStorage.setItem('finbridgeAdmin', 'true');
+        window.location.href = 'admin.html';
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
