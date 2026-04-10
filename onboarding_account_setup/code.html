@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Reserve - Account Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "tertiary": "#000000",
+                    "primary-container": "#0d1c32",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#ffdea5",
+                    "outline-variant": "#c5c6cd",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed": "#a6f2d1",
+                    "secondary": "#775a19",
+                    "on-secondary-container": "#785a1a",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#515f78",
+                    "tertiary-fixed-dim": "#8bd6b6",
+                    "on-primary-fixed": "#0d1c32",
+                    "on-background": "#191c1d",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#39475f",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#002116",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-container": "#479175",
+                    "outline": "#75777e",
+                    "on-surface": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#002116",
+                    "on-primary-container": "#76849f",
+                    "inverse-primary": "#b9c7e4",
+                    "primary": "#000000",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-secondary-fixed": "#261900",
+                    "secondary-container": "#fed488",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .bg-shift-tonal { background-color: #f3f4f5; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden">
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-center h-20 px-8 w-full mx-auto max-w-screen-2xl">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 font-headline uppercase">
+                Sovereign Reserve
+            </div>
+<div class="flex items-center gap-x-12">
+<div class="hidden md:flex gap-x-8">
+<span class="text-slate-500 dark:text-slate-400 font-medium font-body hover:text-slate-900 transition-colors cursor-pointer">Support</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium font-body hover:text-slate-900 transition-colors cursor-pointer">Security</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 text-sm font-semibold rounded-md transition-all active:opacity-70">
+                    Save &amp; Exit
+                </button>
+</div>
+</div>
+</nav>
+<div class="flex h-screen pt-20">
+<aside class="h-screen w-72 bg-slate-50 dark:bg-slate-900 flex flex-col py-10 px-6 gap-y-8 flex-shrink-0">
+<div class="mb-4">
+<p class="font-['Inter'] uppercase tracking-widest text-[11px] text-slate-500 mb-1">Onboarding</p>
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Verification Phase</h2>
+<p class="text-xs text-on-surface-variant mt-1">Step 3 of 4</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-x-4 p-4 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="fingerprint">fingerprint</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Identity</span>
+</div>
+<div class="flex items-center gap-x-4 p-4 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Preferences</span>
+</div>
+<div class="flex items-center gap-x-4 p-4 rounded-md bg-white dark:bg-slate-950 text-slate-900 dark:text-white font-bold shadow-sm cursor-pointer scale-98 duration-200">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Account</span>
+</div>
+<div class="flex items-center gap-x-4 p-4 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[11px]">Review</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/20">
+<button class="w-full text-left font-['Inter'] uppercase tracking-widest text-[11px] text-primary flex items-center justify-between group">
+                    Contact Advisor
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-surface p-12 lg:p-20">
+<div class="max-w-4xl mx-auto">
+<div class="mb-16">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-1 font-bold tracking-widest uppercase rounded-sm inline-block mb-4">Verification Level 02</span>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-6">Account Configuration</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">Secure your capital and establish liquidity channels. Complete these final structural steps to activate your reserve dashboard.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<section class="space-y-10">
+<div>
+<div class="flex items-center gap-x-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface">Funding Source</h3>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-lowest shadow-[0px_12px_32px_rgba(13,28,50,0.06)] border border-outline-variant/10 group cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex flex-col items-center text-center py-6">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="add_link">add_link</span>
+</div>
+<p class="font-bold text-on-surface mb-1">Connect Institutional Account</p>
+<p class="text-xs text-on-surface-variant mb-6">Seamlessly link via Plaid encrypted protocol</p>
+<button class="bg-primary text-on-primary px-8 py-3 text-xs font-bold uppercase tracking-widest rounded-md">Connect Bank</button>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-x-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface">Communication Toggles</h3>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div>
+<p class="text-sm font-bold text-on-surface">Transaction Alerts</p>
+<p class="text-xs text-on-surface-variant">Real-time notification for all movements</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div>
+<p class="text-sm font-bold text-on-surface">Security Insights</p>
+<p class="text-xs text-on-surface-variant">Monthly report on account health</p>
+</div>
+<div class="w-12 h-6 bg-outline-variant rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-10">
+<div>
+<div class="flex items-center gap-x-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface">Security Protocol</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10">
+<p class="text-sm font-medium text-on-surface-variant mb-6 leading-relaxed">Multi-factor authentication is required for all Sovereign Reserve accounts. Choose your preferred primary method.</p>
+<div class="space-y-4">
+<label class="flex items-start gap-x-4 p-4 rounded-lg border border-outline-variant/30 cursor-pointer hover:border-primary transition-all">
+<input class="mt-1 text-primary focus:ring-primary h-4 w-4 border-outline-variant" name="mfa" type="radio"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Authenticator App</p>
+<p class="text-xs text-on-surface-variant">Google Authenticator, Authy, or 1Password</p>
+</div>
+</label>
+<label class="flex items-start gap-x-4 p-4 rounded-lg border border-outline-variant/30 cursor-pointer hover:border-primary transition-all">
+<input class="mt-1 text-primary focus:ring-primary h-4 w-4 border-outline-variant" name="mfa" type="radio"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Hardware Security Key</p>
+<p class="text-xs text-on-surface-variant">Yubikey or Titan Security Key</p>
+</div>
+</label>
+<label class="flex items-start gap-x-4 p-4 rounded-lg border border-outline-variant/30 cursor-pointer hover:border-primary transition-all">
+<input checked="" class="mt-1 text-primary focus:ring-primary h-4 w-4 border-outline-variant" name="mfa" type="radio"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Biometric Passkey</p>
+<p class="text-xs text-on-surface-variant">FaceID or TouchID on this device</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col items-end">
+<a class="bg-primary text-on-primary px-12 py-4 rounded-md font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-all shadow-xl shadow-primary/10" href="/onboarding/final-review">
+                Finalize Configuration
+              </a>
+<p class="text-[10px] text-on-surface-variant mt-4 text-right uppercase tracking-widest">Step 03 — Account Setup</p>
+</div>
+</section>
+</div>
+<div class="mt-20 p-8 bg-primary-container rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-x-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="shield">shield</span>
+</div>
+<div>
+<p class="text-white font-bold">Institutional Grade Security</p>
+<p class="text-on-primary-container text-xs">All connections use AES-256 bank-level encryption</p>
+</div>
+</div>
+<div class="flex gap-x-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed opacity-30"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="/onboarding-guard.js"></script>
+</body></html>

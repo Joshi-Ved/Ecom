@@ -106,11 +106,11 @@ function getRazorpayClient() {
 }
 
 app.get("/", (_req, res) => {
-  res.sendFile(resolvePage(path.join("home", "code.html")));
+  res.sendFile(resolvePage("index.html"));
 });
 
 app.get("/home", (_req, res) => {
-  res.sendFile(resolvePage(path.join("home", "code.html")));
+  res.sendFile(resolvePage("index.html"));
 });
 
 app.get("/markets", (_req, res) => {

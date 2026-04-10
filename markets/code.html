@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinBridge Markets | Institutional Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0d1c32",
+                    "on-secondary-container": "#785a1a",
+                    "secondary": "#775a19",
+                    "outline-variant": "#c5c6cd",
+                    "on-surface-variant": "#44474d",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#b9c7e4",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "on-tertiary-container": "#479175",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#75777e",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-tint": "#515f78",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed": "#002116",
+                    "tertiary-container": "#002116",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#ffdea5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#39475f",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#0d1c32",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#8bd6b6",
+                    "secondary-container": "#fed488",
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-surface": "#191c1d",
+                    "primary": "#000000",
+                    "on-primary-container": "#76849f",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#a6f2d1",
+                    "primary-fixed": "#d6e3ff",
+                    "on-secondary-fixed": "#261900",
+                    "tertiary": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering-no-borders { border: none !important; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-full shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex items-center gap-12">
+<a class="text-xl font-bold tracking-tighter text-slate-950 dark:text-white" href="/home">FinBridge</a>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="text-slate-950 dark:text-white border-b-2 border-amber-500 pb-1 font-sans tracking-tight duration-200 ease-in-out" href="/analytics">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/portfolio">Portfolio</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/customers">Customers</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/plans">Plans</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/reports">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/alerts">Alerts</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors font-sans tracking-tight duration-200 ease-in-out" href="/support">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-md text-sm focus:ring-1 focus:ring-secondary outline-none w-64" placeholder="Search markets..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-slate-200">
+<img class="h-full w-full object-cover" data-alt="close-up portrait of a professional male executive in a neutral business setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHrAsJFBZTNXeK7KM3foCyqpaC9WqpjaBqfPm0ekbApbFeLGxOt_8gCiG8-1E7kw8rZOILcf5OJJLf9qffSu045qqexhpvAakvcy1sj8rXI7YdSuuehaOxDess65JAETQ8WK8kxwJdO-X3oZHDw0r_a9b799rT3BEVK6tyPO5ac2jgZ2Ub2cFW9McRlxSmewSIVrTUv0Gqk6T8OA8lVrllEXdkrQOVcsSsPMZT9I9DpSV-Z1jGXawrl3jQWBbSzPmfaPejoEv2nGXQ"/>
+</div>
+<a class="px-4 py-2 rounded-md text-sm font-semibold bg-slate-100 text-slate-900" href="/profile">Profile</a>
+<a class="px-4 py-2 rounded-md text-sm font-semibold bg-slate-900 text-white" href="/sign-in">Sign In</a>
+</div>
+</nav>
+<!-- Main Content Area with SideNav Layout -->
+<div class="pt-16 flex min-h-screen">
+<!-- SideNavBar (Suppressed on Mobile) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-16 bg-slate-50 dark:bg-slate-900 flex-col py-6 px-4 gap-2 transition-all duration-200 tonal-layering-no-borders">
+<div class="mb-6 px-4">
+<p class="uppercase text-[10px] tracking-widest font-semibold text-slate-500 mb-4">Institutional Suite</p>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 rounded-md px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="/home">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm">Revenue</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-800 text-slate-950 dark:text-white px-4 py-2 rounded-md shadow-sm transition-all duration-200" href="/analytics">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="/customers">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm">Customers</span>
+</a>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm">Audit</span>
+</div>
+</div>
+<div class="mt-auto px-4 pb-20">
+<button class="w-full py-2 bg-primary text-on-primary rounded-md text-sm font-medium hover:bg-primary/90 transition-all mb-6">New Report</button>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-sm">Support</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 flex-1 p-8 bg-surface">
+<!-- Header Section -->
+<header class="mb-12 max-w-7xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest rounded-full mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            Live Market Data
+                        </span>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Market Pulse</h1>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed">Real-time surveillance of global indices, commodities, and currency liquidity for the modern private office.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] min-w-[160px]">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Volatility Index</p>
+<p class="text-2xl font-bold text-on-surface"><span id="marketVolatility">14.22</span> <span id="marketVolatilityDelta" class="text-xs text-error font-normal">-1.2%</span></p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] min-w-[160px]">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Global Sentiment</p>
+<p id="marketSentiment" class="text-2xl font-bold text-on-tertiary-container">Bullish</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid - Key Indices -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-12">
+<!-- S&P 500 Card -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">S&amp;P 500 Index</h3>
+<p class="text-sm text-on-surface-variant">Standard &amp; Poor's 500</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-on-surface">5,137.08</p>
+<p class="text-sm text-on-tertiary-container font-medium">+42.15 (0.83%)</p>
+</div>
+</div>
+<div class="h-32 w-full flex items-end gap-1">
+<!-- Visual representation of a sparkline -->
+<div class="flex-1 bg-tertiary-fixed-dim/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/20 h-[42%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/30 h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/40 h-[65%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/40 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/50 h-[75%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/60 h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim/70 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim h-full rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- NASDAQ Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-bold text-on-surface">NASDAQ 100</h3>
+<span class="material-symbols-outlined text-on-tertiary-container">trending_up</span>
+</div>
+<p class="text-2xl font-bold text-on-surface">18,302.91</p>
+<p class="text-xs text-on-tertiary-container font-medium mb-4">+1.14% Today</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-on-tertiary-container h-full w-[72%]"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-tighter">Day Range: 18,150 - 18,350</p>
+</div>
+<!-- FTSE 100 Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-bold text-on-surface">FTSE 100</h3>
+<span class="material-symbols-outlined text-error">trending_down</span>
+</div>
+<p class="text-2xl font-bold text-on-surface">7,640.33</p>
+<p class="text-xs text-error font-medium mb-4">-0.21% Today</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[45%]"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-tighter">Day Range: 7,610 - 7,680</p>
+</div>
+</section>
+<!-- Institutional Data Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] overflow-hidden mb-12">
+<div class="p-6 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-low/50">
+<div class="flex gap-4">
+<button class="px-4 py-2 bg-primary text-on-primary text-sm font-medium rounded-md">Equities</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm font-medium rounded-md">Commodities</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm font-medium rounded-md">Forex</button>
+</div>
+<div class="relative w-full md:w-auto">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">filter_list</span>
+<input class="pl-10 pr-4 py-2 bg-white border-none rounded-md text-sm shadow-sm w-full md:w-64 focus:ring-1 focus:ring-secondary" placeholder="Filter by asset class..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">
+<th class="px-8 py-4">Symbol</th>
+<th class="px-8 py-4">Security Name</th>
+<th class="px-8 py-4 text-right">Price</th>
+<th class="px-8 py-4 text-right">Change</th>
+<th class="px-8 py-4 text-right">Market Cap</th>
+<th class="px-8 py-4 text-center">Trend</th>
+</tr>
+</thead>
+<tbody id="marketTableBody" class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5 font-bold text-primary">AAPL</td>
+<td class="px-8 py-5 text-on-surface-variant">Apple Inc.</td>
+<td class="px-8 py-5 text-right font-medium">$181.42</td>
+<td class="px-8 py-5 text-right"><span class="text-on-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-1 rounded text-xs">+1.24%</span></td>
+<td class="px-8 py-5 text-right text-on-surface-variant">2.82T</td>
+<td class="px-8 py-5 flex justify-center">
+<div class="w-16 h-4 bg-tertiary-fixed-dim/10 rounded-full relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-tertiary-fixed-dim w-[65%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5 font-bold text-primary">MSFT</td>
+<td class="px-8 py-5 text-on-surface-variant">Microsoft Corp.</td>
+<td class="px-8 py-5 text-right font-medium">$415.50</td>
+<td class="px-8 py-5 text-right"><span class="text-on-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-1 rounded text-xs">+0.88%</span></td>
+<td class="px-8 py-5 text-right text-on-surface-variant">3.09T</td>
+<td class="px-8 py-5 flex justify-center">
+<div class="w-16 h-4 bg-tertiary-fixed-dim/10 rounded-full relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-tertiary-fixed-dim w-[80%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5 font-bold text-primary">NVDA</td>
+<td class="px-8 py-5 text-on-surface-variant">NVIDIA Corporation</td>
+<td class="px-8 py-5 text-right font-medium">$822.79</td>
+<td class="px-8 py-5 text-right"><span class="text-on-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-1 rounded text-xs">+4.02%</span></td>
+<td class="px-8 py-5 text-right text-on-surface-variant">2.06T</td>
+<td class="px-8 py-5 flex justify-center">
+<div class="w-16 h-4 bg-tertiary-fixed-dim/10 rounded-full relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-tertiary-fixed-dim w-[95%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5 font-bold text-primary">TSLA</td>
+<td class="px-8 py-5 text-on-surface-variant">Tesla, Inc.</td>
+<td class="px-8 py-5 text-right font-medium">$202.64</td>
+<td class="px-8 py-5 text-right"><span class="text-error bg-error-container/20 px-2 py-1 rounded text-xs">-2.15%</span></td>
+<td class="px-8 py-5 text-right text-on-surface-variant">645.2B</td>
+<td class="px-8 py-5 flex justify-center">
+<div class="w-16 h-4 bg-error-container/10 rounded-full relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-error w-[40%]"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low/30 flex justify-between items-center">
+<p class="text-xs text-on-surface-variant">Showing 4 of 500 equities</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Market Intelligence Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+<div class="space-y-6">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Institutional Commentary</h2>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] border-l-4 border-amber-500">
+<div class="flex gap-4 mb-4">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded">MACRO VIEW</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest self-center">14 mins ago</span>
+</div>
+<h4 class="font-bold text-on-surface mb-2">Central Bank Liquidity Tightens in Q1</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Initial reports suggest a 4% contraction in primary liquidity pools as central banks pivot towards aggressive quantitative tightening...</p>
+<a class="text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline" href="#">Full Analysis <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex gap-4 mb-4">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded">FIXED INCOME</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest self-center">2 hours ago</span>
+</div>
+<h4 class="font-bold text-on-surface mb-2">Yield Curve Inversion Deepens</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">The spread between 2-year and 10-year treasuries reached levels not seen since the early 80s, signaling persistent volatility in debt markets.</p>
+<a class="text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline" href="#">Full Analysis <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="space-y-6">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Commodities &amp; Forex</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-primary-container p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] text-white">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">grid_goldenratio</span>
+<span class="text-[10px] font-bold text-slate-400">GOLD (GC)</span>
+</div>
+<p id="marketGold" class="text-2xl font-bold">$2,114.10</p>
+<p class="text-xs text-tertiary-fixed-dim">+0.45%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">oil_barrel</span>
+<span class="text-[10px] font-bold text-on-surface-variant">BRENT OIL</span>
+</div>
+<p id="marketBrent" class="text-2xl font-bold text-on-surface">$82.14</p>
+<p class="text-xs text-error">-1.12%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">euro</span>
+<span class="text-[10px] font-bold text-on-surface-variant">EUR/USD</span>
+</div>
+<p id="marketEurusd" class="text-2xl font-bold text-on-surface">1.0832</p>
+<p class="text-xs text-on-tertiary-container">+0.05%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">currency_pound</span>
+<span class="text-[10px] font-bold text-on-surface-variant">GBP/USD</span>
+</div>
+<p id="marketGbpusd" class="text-2xl font-bold text-on-surface">1.2654</p>
+<p class="text-xs text-error">-0.12%</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center gap-1 text-amber-500" href="/analytics">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Markets</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/portfolio">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px]">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/customers">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px]">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="/settings">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Account</span>
+</a>
+</nav>
+<script src="/session-ui.js"></script>
+<script src="/live-dashboard.js"></script>
+</body></html>
