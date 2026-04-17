@@ -4,6 +4,8 @@ import path from "path";
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { fileURLToPath } from "url";
+import http from "http";
+import { WebSocketServer } from "ws";
 
 dotenv.config({ path: ".env.local", override: true });
 
@@ -508,6 +510,32 @@ app.use((_req, res) => {
   return res.status(404).sendFile(resolvePage("404.html"));
 });
 
-app.listen(port, () => {
-  console.log(`FinBridge stitched site running at http://localhost:${port}`);
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server });
+
+wss.on('connection', (ws) => {
+  console.log('WS Client connected');
+  
+  // Broadcast live events every few seconds to connected clients
+  const interval = setInterval(() => {
+    const events = [
+      { type: 'KYC_AUTH', user: 'USR-' + Math.floor(Math.random()*9000+1000), method: 'DigiLocker API', status: 'Approved', timestamp: new Date().toLocaleTimeString() },
+      { type: 'REVENUE', source: 'Premium Subscription Upgrade', amount: '₹4,999', timestamp: new Date().toLocaleTimeString() },
+      { type: 'REVENUE', source: 'Convenience Fee (UPI)', amount: '₹12.50', timestamp: new Date().toLocaleTimeString() },
+      { type: 'REVENUE', source: 'API Payout (BankBazaar)', amount: '₹500', timestamp: new Date().toLocaleTimeString() },
+      { type: 'KYC_AUTH', user: 'USR-' + Math.floor(Math.random()*9000+1000), method: 'DigiLocker API', status: 'Pending', timestamp: new Date().toLocaleTimeString() },
+      { type: 'INTERACTION', user: 'USR-' + Math.floor(Math.random()*9000+1000), action: 'Clicked Ad (Google AdExchange)', timestamp: new Date().toLocaleTimeString(), val: '₹180' },
+      { type: 'INTERACTION', user: 'anon_' + Math.floor(Math.random()*900), action: 'Initiated UPI Transfer', timestamp: new Date().toLocaleTimeString() },
+      { type: 'INTERACTION', user: 'USR-' + Math.floor(Math.random()*9000+1000), action: 'Clicked Sponsor Link (Outbrain)', timestamp: new Date().toLocaleTimeString(), val: '₹45' },
+      { type: 'INTERACTION', user: 'anon_' + Math.floor(Math.random()*900), action: 'Requested 6-Bank Sync via Aggregator', timestamp: new Date().toLocaleTimeString() }
+    ];
+    const trigger = events[Math.floor(Math.random() * events.length)];
+    ws.send(JSON.stringify(trigger));
+  }, 3000);
+
+  ws.on('close', () => clearInterval(interval));
+});
+
+server.listen(port, () => {
+  console.log(`FinBridge stitched site running at http://localhost:${port} with WS`);
 });

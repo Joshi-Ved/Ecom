@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumulative Wealth OS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/stitch-styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: var(--bg); overflow-x: hidden; }
+    .layout-container { 
+        display: grid; 
+        grid-template-columns: 240px 1fr; 
+        min-height: 100vh;
+    }
+    .sidebar {
+        background: rgba(10, 10, 12, 0.8);
+        border-right: 1px solid var(--border);
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+    .main-content {
+        padding: 2.5rem;
+        min-height: 100vh;
+    }
+    .nav-item {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        text-align: left;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+    }
+    .nav-item:hover, .nav-item.active {
+        background: rgba(255,255,255,0.05);
+        color: var(--text-main);
+    }
+    .nav-item.active { border-left: 3px solid var(--accent); }
+
+    .view-pane { display: none; animation: fadeIn 0.4s ease forwards; }
+    .view-pane.active { display: block; }
+
+    .grid-col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .grid-col-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .card-panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(10px); display: flex; flex-direction: column;}
+    
+    .paywall-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 10, 12, 0.85);
+        backdrop-filter: blur(4px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        z-index: 10;
+        text-align: center;
+        padding: 2rem;
+    }
+    .paywall-overlay h3 { color: var(--accent-2); margin-bottom: 0.5rem; }
+    
+    .transaction-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        flex-grow: 1;
+        overflow-y: auto;
+        padding-right: 0.5rem;
+    }
+    .transaction-list::-webkit-scrollbar { width: 4px; }
+    .transaction-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    
+    .txn-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+    }
+    .tax-hint {
+        font-size: 0.7rem;
+        background: rgba(99, 102, 241, 0.15);
+        color: var(--accent);
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        margin-top: 0.35rem;
+        display: inline-block;
+        border: 1px solid rgba(99,102,241,0.3);
+    }
+    .tax-hint.green {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border-color: rgba(16,185,129,0.3);
+    }
+    .tax-hint.yellow {
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b;
+        border-color:  rgba(245,158,11,0.3);
+    }
+    .upi-input { width: 100%; background: transparent; border: 1px solid var(--border); color: #fff; padding: 0.75rem; border-radius: 6px; margin-bottom: 0.5rem; }
+    .upi-input:focus { outline: none; border-color: var(--accent); }
+    
+    .cc-apply { border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(99,102,241,0.1), transparent); }
+    .cc-visual { width: 220px; height: 130px; background: linear-gradient(135deg, #111, #333); border-radius: 12px; margin: 1rem auto; padding: 1rem; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="glow-orb top-left"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="layout-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" style="width: 35px; height: 35px;"><div class="logo-3d" style="font-size: 1rem;">FB</div></div>
+        <span class="brand-text">My FinBridge</span>
+      </div>
+      
+      <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+         <div id="userBadge" style="font-size: 0.7rem; padding: 0.35rem 0.5rem; border-radius: 4px; display: inline-block; font-weight: 600; text-transform: uppercase;"></div>
+         <div style="font-size: 0.85rem; color: #fff; margin-top: 0.5rem;" id="userEmailSpan"></div>
+      </div>
+
+      <nav style="display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1;">
+        <button class="nav-item active" data-view="sync">🏦 Multi-Bank Sync</button>
+        <button class="nav-item" data-view="upi">💸 UPI Transfers</button>
+        <button class="nav-item" data-view="cards">💳 Credit Cards</button>
+        <button class="nav-item" data-view="tax">📑 Auto-Filing Ledger</button>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">
+            Status: <span style="color: var(--accent-2);">DigiLocker KYC Verified ✓</span>
+        </div>
+        <button class="nav-item" onclick="window.location.href='/sign-in'" style="color: #f43f5e; border-top: 1px solid var(--border); border-radius: 0; padding-top: 1rem;">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+            <h1>Cumulative Wealth OS</h1>
+            <p style="color: var(--text-muted);">AI Aggregation of Spend, Income, and Taxation parameters.</p>
+        </div>
+        <button id="upgradeBtn" class="btn-primary hidden" style="background: var(--accent-2); color: #000;" onclick="upgradeModal(this)">⭐ Upgrade to Premium</button>
+      </header>
+      
+      <!-- Top Overview Dashboard (Always visible) -->
+      <div class="grid-col-3" style="margin-bottom: 2rem;">
+        <div class="card-panel">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Consolidated Cross-Bank Balance</p>
+            <h2 id="totalBal" style="font-family: var(--font-heading); margin: 0.5rem 0; font-size: 2.2rem;">₹0</h2>
+            <div id="bankCountLabel" style="color: var(--text-muted); font-size: 0.85rem;">Across X Linked Banks</div>
+        </div>
+        <div class="card-panel">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cumulative Spend (Mtd)</p>
+            <h2 id="totalSpend" style="font-family: var(--font-heading); margin: 0.5rem 0; font-size: 2.2rem; color: #f43f5e;">₹0</h2>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Mainly Housing & Utilities</div>
+        </div>
+        <div class="card-panel">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Total Analyzed Tax Deductions</p>
+            <h2 id="totalTax" style="font-family: var(--font-heading); margin: 0.5rem 0; font-size: 2.2rem; color: var(--accent-2);">₹0</h2>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Across 80C, 80D, 24(b) citations</div>
+        </div>
+      </div>
+
+      <!-- VIEW: MULTI-BANK SYNC -->
+      <div class="view-pane active" id="view-sync">
+        <div class="grid-col-2">
+            <!-- Multi-Bank Ledger -->
+            <div class="card-panel" style="position: relative; height: 600px;">
+                <h3>Aggregated Ledger & Smart Tax Rules</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Cumulative ledger parsing massive data flows with algorithmic tax profiling.</p>
+                
+                <div class="transaction-list" id="ledgerList">
+                    <!-- Data injected via JS -->
+                </div>
+
+                <!-- PREMIUM PAYWALL (For free users) -->
+                <div class="paywall-overlay hidden" id="bankPaywall">
+                    <div style="background: rgba(0,0,0,0.8); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <h3>Limit Reached: 1 Bank Account</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 1.5rem; max-width: 300px;">Free Tier restricts sync to 1 account. Connect up to 5 banks using FinBridge Premium.</p>
+                        <ul style="text-align: left; font-size: 0.85rem; color: #ccc; margin-bottom: 1.5rem;">
+                            <li>✓ Sync HDFC, SBI, ICICI, Axis</li>
+                            <li>✓ Unlimited Transaction Analysis</li>
+                            <li>✓ Comprehensive Auto-Tax Generation</li>
+                        </ul>
+                        <button class="btn-primary w-full" onclick="upgradeModal(this)">Unlock Premium for ₹299/mo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Context -->
+            <div class="card-panel" id="chartCard" style="height: 600px;">
+                <h3>Cash Flow Velocity (Cross-Bank)</h3>
+                <canvas id="cashFlowChart"></canvas>
+            </div>
+        </div>
+      </div>
+
+      <!-- VIEW: UPI TRANSFERS -->
+      <div class="view-pane" id="view-upi">
+        <div class="grid-col-2">
+            <div class="card-panel">
+                <h3>One-Click UPI Transfer</h3>
+                <form onsubmit="handleUPI(event)" style="margin-top: 1rem;">
+                    <input type="text" placeholder="Enter VPA (e.g. user@okhdfc)" required class="upi-input" />
+                    <input type="number" placeholder="Amount (INR)" required class="upi-input" />
+                    <button type="submit" class="btn-primary w-full" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem;">Push Money Securely</button>
+                </form>
+            </div>
+            <div class="card-panel">
+                <h3>Recent UPI Beneficiaries</h3>
+                <div class="transaction-list">
+                    <div class="txn-item"><div><strong>Amazon Pay</strong><br/><span style="color:#888; font-size:0.75rem;">amazon@apl</span></div><span>₹400</span></div>
+                    <div class="txn-item"><div><strong>Zomato</strong><br/><span style="color:#888; font-size:0.75rem;">zomato@upi</span></div><span>₹1,250</span></div>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- VIEW: CREDIT CARDS -->
+      <div class="view-pane" id="view-cards">
+        <div class="grid-col-2">
+            <div class="card-panel cc-apply" style="height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <h3 style="font-size: 1.5rem; text-align: center;">Apply: Reserve Card</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; text-align:center;">5% cashback on utilities via partner banks.</p>
+                <div class="cc-visual">
+                    <div style="width: 25px; height: 20px; background: #eab308; border-radius: 4px; margin-bottom: 2rem;"></div>
+                    <div style="font-family: monospace; letter-spacing: 2px;">XXXX XXXX XXXX</div>
+                </div>
+                <button class="btn-primary" style="width: 80%; margin-top:1rem; padding: 0.75rem;" onclick="alert('DigiLocker KYC check initiated... Approved!')">Apply via CIBIL</button>
+            </div>
+            <div class="card-panel">
+                <h3>Active Cards Managed</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">No active credit cards linked across your synced accounts.</p>
+            </div>
+        </div>
+      </div>
+
+      <!-- VIEW: TAX LEDGER -->
+      <div class="view-pane" id="view-tax">
+         <div class="card-panel" style="min-height: 400px;">
+            <h3>Auto-Filing Tax Intelligence</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">All explicitly parsed taxable deductions generated from the Aggregated Ledger.</p>
+            <table style="width:100%; border-collapse: collapse; font-size: 0.85rem; text-align:left;">
+                <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                   <th style="padding: 1rem 0;">Section Code</th>
+                   <th style="padding: 1rem 0;">Description</th>
+                   <th style="padding: 1rem 0;">Eligible Amount</th>
+                </tr>
+                <tbody id="taxTableBody">
+                    <!-- JS fills this -->
+                </tbody>
+            </table>
+         </div>
+      </div>
+
+      <!-- Mock Checkout Modal -->
+      <div id="checkoutModal" class="paywall-overlay hidden" style="z-index: 50; padding: 1rem;">
+         <div class="card-panel" style="width: 100%; max-width: 400px; text-align: left; background: #111;">
+             <h3 style="margin-bottom: 1.5rem; text-align:center;">Secure Checkout</h3>
+             
+             <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem; font-size:0.9rem;">
+                 <span>FinBridge Premium (1 Month)</span>
+                 <span>₹250.00</span>
+             </div>
+             <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem; font-size:0.9rem; color:var(--text-muted);">
+                 <span>Payment Gateway Conv. Fee (2.5%)</span>
+                 <span>₹6.25</span>
+             </div>
+             <div style="display:flex; justify-content:space-between; margin-bottom: 1rem; font-size:0.9rem; color:var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom:1rem;">
+                 <span>IGST (18%)</span>
+                 <span>₹46.12</span>
+             </div>
+             <div style="display:flex; justify-content:space-between; margin-bottom: 2rem; font-size:1.1rem; font-weight:700;">
+                 <span>Total Payable</span>
+                 <span style="color:var(--accent-2);">₹302.37</span>
+             </div>
+             
+             <button id="finalPayBtn" class="btn-primary w-full" style="width: 100%; padding:0.8rem;" onclick="processMockTransaction(this)">Confirm Payment</button>
+             <button class="nav-item" style="width: 100%; justify-content:center; margin-top:0.5rem;" onclick="document.getElementById('checkoutModal').classList.add('hidden')">Cancel Return</button>
+         </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Tab switching logic
+    document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+            
+            btn.classList.add('active');
+            document.getElementById('view-' + btn.dataset.view).classList.add('active');
+        });
+    });
+
+    function upgradeModal(btn) {
+        document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function processMockTransaction(btn) {
+        if(btn) {
+            btn.innerText = "Processing Bank OTP...";
+            btn.disabled = true;
+        }
+        setTimeout(() => {
+            document.getElementById('checkoutModal').classList.add('hidden');
+            alert("Payment Successful! Mock Razorpay Transaction Executed. Unlocking Premium Dashboard.");
+            renderPremiumDashboard();
+        }, 1500);
+    }
+    
+    function renderPremiumDashboard() {
+        const badge = document.getElementById('userBadge');
+        const list = document.getElementById('ledgerList');
+        const pw = document.getElementById('bankPaywall');
+        const emailSpan = document.getElementById('userEmailSpan');
+        const taxTbody = document.getElementById('taxTableBody');
+        
+        badge.style.background = 'rgba(16, 185, 129, 0.2)';
+        badge.style.color = '#10b981';
+        badge.style.border = '1px solid rgba(16, 185, 129, 0.5)';
+        badge.innerText = 'PRO MEMBER';
+        emailSpan.innerText = 'ved@gmail.com (Premium Upgrade)';
+        
+        document.getElementById('totalBal').innerText = '₹1,24,50,000';
+        document.getElementById('bankCountLabel').innerText = 'Across 6 Linked Banks (HDFC, SBI, Axis, ICICI, Kotak, IDFC)';
+        document.getElementById('totalSpend').innerText = '₹3,42,100';
+        document.getElementById('totalTax').innerText = '₹4,12,000';
+        pw.classList.add('hidden'); // Unlock!
+        document.getElementById('upgradeBtn').classList.add('hidden');
+
+        let hugeHTML = '';
+        const banks = ['HDFC Bank', 'SBI Direct', 'ICICI Net', 'Axis API', 'Kotak 811'];
+        for(let i=0; i<25; i++) {
+            const b = banks[i % banks.length];
+            const type = i % 3;
+            if(type === 0) {
+                hugeHTML += `<div class="txn-item"><div><strong style="color:#d1d5db;">Salary Batch Processing (${b})</strong> <span style="font-size:0.75rem; color:#888;">Ref #${10423+i*10}</span><br/><span class="tax-hint green">Sec 16(ia): Eligible for 50k Standard Deduction</span></div><strong style="color: var(--accent-2); font-size:1.1rem;">+ ₹${(120000 + i*400).toLocaleString()}</strong></div>`;
+            } else if(type === 1) {
+                hugeHTML += `<div class="txn-item"><div><strong style="color:#d1d5db;">MaxBupa Health Ins (${b})</strong> <span style="font-size:0.75rem; color:#888;">Policy Renewal</span><br/><span class="tax-hint yellow">Sec 80D Limit: Deductible up to ₹25,000 (Self) & ₹50k (Parents)</span></div><strong style="color: #f43f5e; font-size:1.1rem;">- ₹${(18500 + i*15).toLocaleString()}</strong></div>`;
+            } else {
+                hugeHTML += `<div class="txn-item"><div><strong style="color:#d1d5db;">Mutual Fund ELSS SIP (${b})</strong> <span style="font-size:0.75rem; color:#888;">AMC Direct</span><br/><span class="tax-hint">Sec 80C Investment: Counted towards total ₹1.5L cap. 3Yr Lock-in.</span></div><strong style="color: #f43f5e; font-size:1.1rem;">- ₹${(25000).toLocaleString()}</strong></div>`;
+            }
+        }
+        list.innerHTML = hugeHTML;
+        
+        taxTbody.innerHTML = `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05)">
+               <td style="padding: 1rem 0;"><span class="tax-hint green">Sec 16(ia)</span></td>
+               <td>Standard Deductions across multi-salary processing</td>
+               <td style="color:var(--accent-2); font-weight:600;">₹50,000 max</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05)">
+               <td style="padding: 1rem 0;"><span class="tax-hint yellow">Sec 80D</span></td>
+               <td>Health Insurance (MaxBupa Premium Detected)</td>
+               <td style="color:var(--accent-2); font-weight:600;">₹23,450</td>
+            </tr>
+            <tr>
+               <td style="padding: 1rem 0;"><span class="tax-hint">Sec 80C</span></td>
+               <td>ELSS Mutual Funds (AMC Direct via ICICI/Axis)</td>
+               <td style="color:var(--accent-2); font-weight:600;">₹1,50,000 max</td>
+            </tr>
+        `;
+        initChart([140000, 210000, 150000, 280000, 190000, 320000]);
+    }
+
+    function handleUPI(e) {
+        e.preventDefault();
+        alert("UPI Transaction Successful via NPCI Mock Adapter. Funds updated across ledgers.");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const user = urlParams.get('user') || 'arnav';
+        
+        if (user === 'ved') {
+            renderPremiumDashboard();
+        } else {
+            // ❌ FREE USER (arnav@gmail.com)
+            const badge = document.getElementById('userBadge');
+            const list = document.getElementById('ledgerList');
+            const pw = document.getElementById('bankPaywall');
+            const emailSpan = document.getElementById('userEmailSpan');
+            const taxTbody = document.getElementById('taxTableBody');
+            
+            badge.style.background = 'rgba(255, 255, 255, 0.1)';
+            badge.style.color = '#ccc';
+            badge.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+            badge.innerText = 'FREE TIER';
+            emailSpan.innerText = 'arnav@gmail.com (Free Tier)';
+            
+            document.getElementById('upgradeBtn').classList.remove('hidden');
+            document.getElementById('totalBal').innerText = '₹84,200';
+            document.getElementById('bankCountLabel').innerText = 'Across 1 Linked Bank (HDFC)';
+            document.getElementById('totalSpend').innerText = '₹12,400';
+            document.getElementById('totalTax').innerText = '₹0';
+            
+            pw.classList.remove('hidden'); 
+            
+            list.innerHTML = `
+            <div class="txn-item">
+                <div><strong>Salary Credit (HDFC)</strong><br/><span class="tax-hint">Sec 16(ia)</span></div>
+                <strong style="color: var(--accent-2);">+ ₹85,000</strong>
+            </div>
+            <div class="txn-item">
+                <div><strong>Amazon Purchases</strong><br/></div>
+                <strong style="color: #f43f5e;">- ₹800</strong>
+            </div>`;
+            
+            taxTbody.innerHTML = `
+                <tr>
+                   <td style="padding: 1rem 0;"><span class="tax-hint">Sec 16(ia)</span></td>
+                   <td>Standard Deductions (Needs confirmation)</td>
+                   <td style="color:var(--accent-2); font-weight:600;">₹50,000 max</td>
+                </tr>
+            `;
+            
+            initChart([85000, 80000, 84200, 82000, 83000, 84200]);
+        }
+    });
+    
+    function initChart(dataArray) {
+        const ctx = document.getElementById('cashFlowChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Gross Cash Velocity (₹)',
+                        data: dataArray,
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99,102,241,0.2)',
+                        borderWidth: 2, fill: true, tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        x: { display: false }, 
+                        y: { ticks: { color: '#888', callback: (v)=> '₹'+(v/1000)+'k' } }
+                    }
+                }
+            });
+        }
+    }
+  </script>
+</body>
+</html>

@@ -3,268 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinBridge | Online Financial Services Demo</title>
+  <title>FinBridge | Premium Financial Ecosystem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stitch-styles.css" />
+  <style>
+    /* Specific Landing Page overrides for full-width */
+    .app-container {
+        padding-top: 100px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .hero-section {
+        align-items: center;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 4.5rem;
+        max-width: 900px;
+    }
+    .hero-subtitle {
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.25rem;
+    }
+    .hero-3d-showcase {
+        justify-content: center;
+    }
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    .feature-card {
+        padding: 2.5rem;
+    }
+    .btn-buy {
+        background: linear-gradient(135deg, var(--accent), #4f46e5);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-buy:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+    
+    /* Purchase Modal */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(8px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+    .modal-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .modal-content {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 3rem;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        position: relative;
+        transform: translateY(20px);
+        transition: transform 0.3s;
+    }
+    .modal-overlay.active .modal-content {
+        transform: translateY(0);
+    }
+    .modal-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: transparent;
+        color: var(--text-muted);
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    .invoice-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .invoice-row.total {
+        font-weight: bold;
+        font-size: 1.25rem;
+        color: var(--accent-2);
+        border-bottom: none;
+        padding-top: 1.5rem;
+    }
+  </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="glow-orb top-left"></div>
+  <div class="glow-orb bottom-right"></div>
+  <div class="grid-overlay"></div>
 
-  <header class="topbar">
-    <div class="brand-wrap">
-      <div class="logo">FB</div>
-      <div>
-        <p class="eyebrow">Online Financial Services</p>
-        <h1>FinBridge</h1>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">
+          <div class="logo-3d">FB</div>
+        </div>
+        <span class="brand-text">FinBridge</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home" class="active">Products</a>
+        <a href="#about">About</a>
+        <a href="/admin.html" target="_blank" style="color: var(--accent-2);">Admin Access</a>
+      </nav>
+      <div class="nav-actions">
+        <!-- Direct links to user auth flows -->
+        <a href="/sign-in" class="btn-ghost" style="text-decoration:none;">Log In</a>
+        <a href="/sign-in" class="btn-primary" style="text-decoration:none;">Sign Up</a>
       </div>
     </div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Services</a>
-      <a href="#dashboard">Admin Dashboard</a>
-    </nav>
   </header>
 
-  <main class="layout">
-    <section class="public-panel" id="home">
-      <article class="hero card">
-        <p class="pill">Trusted by 52,000+ retail users</p>
-        <h2>Money planning, investments, and digital protection in one platform.</h2>
-        <p>
-          FinBridge helps users budget, automate savings, invest toward life goals, and protect transactions.
-          The product model combines personal finance tools with low-cost financial products built for mobile-first users.
-        </p>
-        <div class="hero-cta">
-          <button class="btn primary">Open Free Account</button>
-          <button class="btn ghost">View Pricing</button>
+  <main class="app-container">
+    <section class="hero-section" id="home">
+      <div class="badge">
+        <span class="pulse-dot"></span> Managing ₹12,000+ Cr in Assets
+      </div>
+      <h1 class="hero-title">Banking, <span>engineered</span> for extreme wealth scaling.</h1>
+      <p class="hero-subtitle">
+        FinBridge merges AI-driven algorithmic investing, institutional-grade security, and autonomous tax-loss harvesting. Trusted by over 1.2M HNIs.
+      </p>
+      
+      <div class="hero-3d-showcase">
+        <div class="credit-card-3d" id="tiltCard">
+            <div class="cc-front">
+                <div class="cc-chip"></div>
+                <div class="cc-number">•••• •••• •••• 9924</div>
+                <div class="cc-name">FINBRIDGE BLACK</div>
+                <div class="cc-logo">FB</div>
+            </div>
         </div>
-        <div class="hero-stats">
-          <div>
-            <span class="count-up" data-target="96.4">0</span>
-            <p>Payment Success Rate (%)</p>
-          </div>
-          <div>
-            <span class="count-up" data-target="14.8">0</span>
-            <p>Avg. Monthly Savings Growth (%)</p>
-          </div>
-          <div>
-            <span class="count-up" data-target="4.7">0</span>
-            <p>App Rating (/5)</p>
-          </div>
-        </div>
-      </article>
+        <div class="shadow-3d"></div>
+      </div>
 
-      <article class="products" id="products">
-        <h3>Core Services We Offer</h3>
-        <div class="product-grid">
-          <section class="card product-card">
-            <h4>Smart Budgeting</h4>
-            <p>Automated cash-flow tracking with spending alerts and goal envelopes.</p>
-            <p class="meta">Best for: students, new professionals</p>
-          </section>
-          <section class="card product-card">
-            <h4>Goal-Based Investing</h4>
-            <p>Auto-invest plans for emergency funds, education, and travel with micro-contributions.</p>
-            <p class="meta">Best for: long-term wealth habits</p>
-          </section>
-          <section class="card product-card">
-            <h4>Bill Shield Protection</h4>
-            <p>Late-fee alerts, fraud signals, and optional micro-insurance bundles from partners.</p>
-            <p class="meta">Best for: payment reliability</p>
-          </section>
-          <section class="card product-card">
-            <h4>Credit Health Coach</h4>
-            <p>Personalized credit score insights, repayment nudges, and partner product recommendations.</p>
-            <p class="meta">Best for: improving credit profiles</p>
-          </section>
+      <div class="stats-row" style="margin-top: 2rem; justify-content: center; gap: 4rem;">
+        <div class="stat-box text-center">
+          <h3 class="count-up" data-target="99.99">0</h3>
+          <p>Uptime %</p>
         </div>
-      </article>
-
-      <article class="card fact-box">
-        <h3>Why This Model Is Viable</h3>
-        <ul>
-          <li>Digital finance adoption continues to rise due to mobile penetration and real-time payment systems.</li>
-          <li>Subscription fintech products generally target low churn through daily utility features and alerts.</li>
-          <li>Referral and trust-led channels are strong in finance because peer proof lowers risk perception.</li>
-        </ul>
-        <p>
-          Demo note: all dashboard metrics are hardcoded estimates for assignment purposes but aligned to common fintech ranges
-          (for example: paid ad CTR around 2-4%, referral conversion around 8-12%, and healthy retention above 75% for active cohorts).
-        </p>
-      </article>
+        <div class="stat-box text-center">
+          <h3>₹120B+</h3>
+          <p>Txn Volume Processed</p>
+        </div>
+        <div class="stat-box text-center">
+          <h3 class="count-up" data-target="4.9">0</h3>
+          <p>App Store Rating</p>
+        </div>
+      </div>
     </section>
 
-    <aside class="admin-panel card" id="dashboard">
-      <div class="admin-head">
-        <p class="eyebrow">Business Intelligence Console</p>
-        <h3>Admin Strategy Dashboard</h3>
+    <div class="products-section" id="products" style="margin-top: 8rem; margin-bottom: 8rem;">
+      <h2 class="section-heading text-center" style="font-size: 2.5rem; text-align: center;">Our Enterprise Subscription Tiers</h2>
+      <div class="cards-grid">
+        
+        <!-- Product 1 -->
+        <div class="feature-card interactive">
+          <div class="f-icon">📊</div>
+          <h3>Wealth Management API</h3>
+          <p>Direct API integration to global markets. Ideal for algorithmic traders requiring nanosecond execution.</p>
+          <div style="font-size: 2rem; font-family: 'Space Grotesk'; font-weight: 700; margin: 1rem 0;">₹4,999 / mo</div>
+          <button class="btn-buy" onclick="openCheckout('Wealth Management API', 4999)">Subscribe Now</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="feature-card interactive">
+          <div class="f-icon">🛡️</div>
+          <h3>Credit Shield Pro</h3>
+          <p>Automated identity protection, dark web monitoring, and $1M identity theft insurance backing.</p>
+          <div style="font-size: 2rem; font-family: 'Space Grotesk'; font-weight: 700; margin: 1rem 0;">₹1,299 / mo</div>
+          <button class="btn-buy" onclick="openCheckout('Credit Shield Pro', 1299)">Subscribe Now</button>
+        </div>
+
       </div>
-
-      <div class="tab-buttons" role="tablist" aria-label="Dashboard sections">
-        <button class="tab-button active" data-tab="revenue" role="tab" aria-selected="true">Revenue Model</button>
-        <button class="tab-button" data-tab="marketing" role="tab" aria-selected="false">Marketing</button>
-        <button class="tab-button" data-tab="crm" role="tab" aria-selected="false">CRM</button>
-        <button class="tab-button" data-tab="security" role="tab" aria-selected="false">Security</button>
-      </div>
-
-      <section class="tab-content active" id="tab-revenue" role="tabpanel">
-        <h4>Revenue Streams Mapping (Monthly)</h4>
-        <p>FinBridge uses a blended model to reduce dependency risk and stabilize cash flow.</p>
-
-        <div class="kpi-row">
-          <article>
-            <strong>$482,000</strong>
-            <span>Total Revenue</span>
-          </article>
-          <article>
-            <strong>31.2%</strong>
-            <span>Gross Margin</span>
-          </article>
-          <article>
-            <strong>$19.40</strong>
-            <span>ARPU</span>
-          </article>
-        </div>
-
-        <div class="revenue-split">
-          <div class="pie" aria-label="Revenue split chart"></div>
-          <ul>
-            <li><span class="dot sub"></span>Subscription: $184k (38%)</li>
-            <li><span class="dot txn"></span>Transaction Fee: $121k (25%)</li>
-            <li><span class="dot sales"></span>Sales Revenue: $82k (17%)</li>
-            <li><span class="dot affiliate"></span>Affiliate Revenue: $58k (12%)</li>
-            <li><span class="dot ads"></span>Advertising Revenue: $37k (8%)</li>
-          </ul>
-        </div>
-
-        <div class="bars">
-          <p>Stream contribution</p>
-          <div class="bar-item"><label>Subscription</label><div class="bar-track"><span class="bar-fill" style="--w: 38%"></span></div></div>
-          <div class="bar-item"><label>Transaction Fee</label><div class="bar-track"><span class="bar-fill" style="--w: 25%"></span></div></div>
-          <div class="bar-item"><label>Sales</label><div class="bar-track"><span class="bar-fill" style="--w: 17%"></span></div></div>
-          <div class="bar-item"><label>Affiliate</label><div class="bar-track"><span class="bar-fill" style="--w: 12%"></span></div></div>
-          <div class="bar-item"><label>Advertising</label><div class="bar-track"><span class="bar-fill" style="--w: 8%"></span></div></div>
-        </div>
-      </section>
-
-      <section class="tab-content" id="tab-marketing" role="tabpanel">
-        <h4>Marketing Strategy (5 Channels)</h4>
-        <p>Plan combines demand capture, trust-building, and lifecycle engagement.</p>
-
-        <div class="strategy-grid">
-          <article><h5>1. Paid Search + Social Ads</h5><p>Target users searching for budgeting apps, credit improvement, and saving plans.</p></article>
-          <article><h5>2. SEO + Financial Content</h5><p>Publish explainers and calculators to capture intent traffic and improve credibility.</p></article>
-          <article><h5>3. Referral Program</h5><p>Give fee waivers to both inviter and invitee to accelerate low-CAC growth.</p></article>
-          <article><h5>4. Partner Co-Marketing</h5><p>Collaborate with payroll apps, universities, and community banks for warm leads.</p></article>
-          <article><h5>5. Lifecycle Email/Push</h5><p>Automate nudges for onboarding, dormant users, and goal milestones.</p></article>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Channel</th>
-                <th>Spend</th>
-                <th>CTR / Open</th>
-                <th>Lead-Conv</th>
-                <th>Projected New Users</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Google + Meta Ads</td><td>$42k</td><td>3.1%</td><td>6.2%</td><td>1,240</td></tr>
-              <tr><td>SEO + Blog Content</td><td>$16k</td><td>4.8% organic CTR</td><td>4.1%</td><td>780</td></tr>
-              <tr><td>Referral Loop</td><td>$11k rewards</td><td>12.0% invite acceptance</td><td>8.7%</td><td>620</td></tr>
-              <tr><td>Partner Campaigns</td><td>$9k</td><td>5.4% click rate</td><td>7.3%</td><td>430</td></tr>
-              <tr><td>Email + Push Lifecycle</td><td>$4k</td><td>29.2% open</td><td>3.6%</td><td>260 reactivations</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="tab-content" id="tab-crm" role="tabpanel">
-        <h4>CRM Intelligence and Improvement Loop</h4>
-        <p>Feedback data is auto-tagged and routed, then mapped to engineering or operations action.</p>
-
-        <div class="kpi-row">
-          <article>
-            <strong>1,284</strong>
-            <span>Customer Signals / 30 Days</span>
-          </article>
-          <article>
-            <strong>88%</strong>
-            <span>Auto-Tag Confidence</span>
-          </article>
-          <article>
-            <strong>41%</strong>
-            <span>Resolution Time Reduction</span>
-          </article>
-        </div>
-
-        <div class="bars">
-          <p>Automated complaint clustering</p>
-          <div class="bar-item"><label>Payment delays</label><div class="bar-track"><span class="bar-fill crm" style="--w: 55%"></span></div><small>702 reports</small></div>
-          <div class="bar-item"><label>KYC verification issues</label><div class="bar-track"><span class="bar-fill crm" style="--w: 17%"></span></div><small>221 reports</small></div>
-          <div class="bar-item"><label>Onboarding confusion</label><div class="bar-track"><span class="bar-fill crm" style="--w: 13%"></span></div><small>173 reports</small></div>
-          <div class="bar-item"><label>Feature requests</label><div class="bar-track"><span class="bar-fill crm" style="--w: 10%"></span></div><small>124 requests</small></div>
-          <div class="bar-item"><label>Other issues</label><div class="bar-track"><span class="bar-fill crm" style="--w: 5%"></span></div><small>64 reports</small></div>
-        </div>
-
-        <div class="action-list">
-          <h5>How CRM Data Is Used</h5>
-          <ul>
-            <li>Flag top issue: payment delays exceeded threshold, moved to priority incident queue.</li>
-            <li>Deploy fix: retry logic + clearer in-app transaction status timeline.</li>
-            <li>Measure impact: payment complaints dropped by 38% in two release cycles.</li>
-            <li>Close feedback loop: users who reported issues receive status updates and resolution surveys.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="tab-content" id="tab-security" role="tabpanel">
-        <h4>Security and Privacy Showcase</h4>
-        <p>The interface below demonstrates front-end controls and explains backend-grade security practices.</p>
-
-        <div class="security-grid">
-          <form id="loginForm" class="login-mock" novalidate>
-            <h5>Secure Login Demo</h5>
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="user@finbridge.com" required />
-
-            <label for="password">Password</label>
-            <input id="password" type="password" placeholder="Minimum 8 characters" minlength="8" required />
-
-            <label for="otp">One-Time Code</label>
-            <input id="otp" type="text" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit MFA code" required />
-
-            <button class="btn primary" type="submit">Sign In with MFA</button>
-            <p id="loginMessage" aria-live="polite"></p>
-          </form>
-
-          <div class="security-notes">
-            <h5>Security Practices Used</h5>
-            <ul>
-              <li>TLS 1.3 in transit and AES-256 encryption at rest.</li>
-              <li>Passwords hashed with Argon2id and salted before storage.</li>
-              <li>MFA required for high-risk actions and new-device logins.</li>
-              <li>Strict input validation to prevent injection and malformed payload attacks.</li>
-              <li>RBAC with least privilege for operations and support teams.</li>
-              <li>PII minimization, consent tracking, and clear retention/deletion policy.</li>
-              <li>Continuous audit logs with anomaly detection for fraud and account takeover.</li>
-            </ul>
-            <p class="legal-note">Policy commitment: customer data is never sold. Revenue comes from service value, not data exploitation.</p>
-          </div>
-        </div>
-      </section>
-    </aside>
+    </div>
   </main>
 
-  <footer>
-    <p>Academic demonstration project | Online Financial Services business model showcase.</p>
-  </footer>
+  <!-- Checkout Modal Flow -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeCheckout()">&times;</button>
+        <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Purchase Summary</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Review your subscription details below.</p>
+        
+        <div class="invoice-row">
+            <span style="color: var(--text-muted);">Plan</span>
+            <strong id="chkPlanName">Product Name</strong>
+        </div>
+        <div class="invoice-row">
+            <span style="color: var(--text-muted);">Base Price</span>
+            <span id="chkBasePrice">₹0.00</span>
+        </div>
+        <div class="invoice-row">
+            <span style="color: var(--text-muted);">Convenience Fee (2.5%)</span>
+            <span id="chkFee">₹0.00</span>
+        </div>
+        <div class="invoice-row">
+            <span style="color: var(--text-muted);">GST (18%)</span>
+            <span id="chkGst">₹0.00</span>
+        </div>
+        <div class="invoice-row total">
+            <span>Total Payable</span>
+            <strong id="chkTotal">₹0.00</strong>
+        </div>
 
-  <script src="script.js"></script>
+        <button class="btn-buy" style="margin-top: 2.5rem; font-size: 1.1rem; padding: 1rem;" onclick="processPayment()">Confirm & Proceed to Payment Gate</button>
+        <p id="checkoutMsg" style="margin-top: 1rem; font-size: 0.85rem; text-align: center; color: var(--accent-2); display: none;">Redirecting securely...</p>
+    </div>
+  </div>
+
+  <script src="stitch-script.js"></script>
+  <script>
+    // Specific logic for landing page Checkout
+    function openCheckout(planName, basePrice) {
+        document.getElementById('chkPlanName').innerText = planName;
+        document.getElementById('chkBasePrice').innerText = '₹' + basePrice.toFixed(2);
+        
+        const fee = basePrice * 0.025;
+        const gst = (basePrice + fee) * 0.18;
+        const total = basePrice + fee + gst;
+
+        document.getElementById('chkFee').innerText = '₹' + fee.toFixed(2);
+        document.getElementById('chkGst').innerText = '₹' + gst.toFixed(2);
+        document.getElementById('chkTotal').innerText = '₹' + total.toFixed(2);
+        
+        document.getElementById('checkoutModal').classList.add('active');
+        document.getElementById('checkoutMsg').style.display = 'none';
+    }
+
+    function closeCheckout() {
+        document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    function processPayment() {
+        document.getElementById('checkoutMsg').style.display = 'block';
+        setTimeout(() => {
+            window.location.href = '/sign-in'; // Redirect to sign-in since user needs account
+        }, 1500);
+    }
+  </script>
 </body>
 </html>

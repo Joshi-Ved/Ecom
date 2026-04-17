@@ -1,175 +1,175 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sign In | FinBridge Institutional Suite</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-primary-fixed": "#0d1c32",
-                    "on-secondary-container": "#785a1a",
-                    "secondary": "#775a19",
-                    "outline-variant": "#c5c6cd",
-                    "on-surface-variant": "#44474d",
-                    "error": "#ba1a1a",
-                    "surface-dim": "#d9dadb",
-                    "inverse-primary": "#b9c7e4",
-                    "surface-container-low": "#f3f4f5",
-                    "on-tertiary-fixed-variant": "#00513b",
-                    "on-tertiary-container": "#479175",
-                    "surface-variant": "#e1e3e4",
-                    "inverse-surface": "#2e3132",
-                    "surface-container-lowest": "#ffffff",
-                    "outline": "#75777e",
-                    "on-secondary-fixed-variant": "#5d4201",
-                    "surface-container-highest": "#e1e3e4",
-                    "surface-tint": "#515f78",
-                    "surface-container-high": "#e7e8e9",
-                    "on-tertiary-fixed": "#002116",
-                    "tertiary-container": "#002116",
-                    "surface": "#f8f9fa",
-                    "secondary-fixed-dim": "#e9c176",
-                    "on-primary": "#ffffff",
-                    "surface-container": "#edeeef",
-                    "secondary-fixed": "#ffdea5",
-                    "on-secondary": "#ffffff",
-                    "on-primary-fixed-variant": "#39475f",
-                    "error-container": "#ffdad6",
-                    "on-error": "#ffffff",
-                    "on-error-container": "#93000a",
-                    "primary-container": "#0d1c32",
-                    "surface-bright": "#f8f9fa",
-                    "primary-fixed-dim": "#b9c7e4",
-                    "on-tertiary": "#ffffff",
-                    "tertiary-fixed-dim": "#8bd6b6",
-                    "secondary-container": "#fed488",
-                    "on-background": "#191c1d",
-                    "inverse-on-surface": "#f0f1f2",
-                    "on-surface": "#191c1d",
-                    "primary": "#000000",
-                    "on-primary-container": "#76849f",
-                    "background": "#f8f9fa",
-                    "tertiary-fixed": "#a6f2d1",
-                    "primary-fixed": "#d6e3ff",
-                    "on-secondary-fixed": "#261900",
-                    "tertiary": "#000000"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "fontFamily": {
-                    "headline": ["Inter"],
-                    "body": ["Inter"],
-                    "label": ["Inter"]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        body { font-family: 'Inter', sans-serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-    </style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication | FinBridge Enterprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/stitch-styles.css" />
+  <style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: var(--bg);
+        overflow: hidden;
+    }
+    .auth-container {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 3rem;
+        width: 100%;
+        max-width: 450px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        position: relative;
+        z-index: 10;
+        text-align: center;
+    }
+    .auth-container h1 {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    .auth-container p {
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+    }
+    .input-field {
+        width: 100%;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        transition: border-color 0.2s;
+    }
+    .input-field:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+    .btn-submit {
+        background: linear-gradient(135deg, var(--accent), #4f46e5);
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        font-size: 1rem;
+    }
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+    .auth-toggle {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+    .auth-toggle a {
+        color: var(--accent-2);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+  </style>
 </head>
-<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center p-6 selection:bg-secondary-fixed">
-<!-- Background Decoration: Architectural Precision -->
-<div class="fixed inset-0 -z-10 overflow-hidden">
-<div class="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-primary-container/5 blur-[120px]"></div>
-<div class="absolute bottom-[-5%] left-[-5%] w-[40%] h-[40%] rounded-full bg-secondary-fixed/10 blur-[100px]"></div>
-</div>
-<!-- Main Container -->
-<main class="w-full max-w-[440px] space-y-12">
-<!-- Brand Identity -->
-<header class="flex flex-col items-center space-y-4">
-<div class="bg-primary-container text-on-primary flex items-center justify-center w-14 h-14 rounded-lg shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
-<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
-</div>
-<div class="text-center">
-<h1 class="text-2xl font-extrabold tracking-tighter text-primary uppercase">FinBridge</h1>
-<p class="text-[10px] uppercase tracking-[0.2em] font-semibold text-on-surface-variant mt-1">Institutional Suite</p>
-</div>
-</header>
-<!-- Login Form Card -->
-<section class="bg-surface-container-lowest p-10 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)]">
-<div class="mb-8">
-<h2 class="text-xl font-bold text-on-surface tracking-tight">Secure Access</h2>
-<p class="text-sm text-on-surface-variant mt-1">Please enter your institutional credentials.</p>
-</div>
-<form id="institutionLoginForm" class="space-y-8">
-<!-- Email Field -->
-<div class="relative group">
-<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-1 ml-0.5">Corporate Email</label>
-<input id="loginEmail" class="w-full bg-transparent border-b border-outline-variant focus:border-secondary transition-all duration-300 py-3 px-0 text-on-surface placeholder:text-outline focus:ring-0 text-sm" placeholder="name@institution.com" type="email"/>
-</div>
-<!-- Password Field -->
-<div class="relative group">
-<div class="flex justify-between items-end mb-1">
-<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant ml-0.5">Access Key</label>
-<a class="text-[10px] uppercase font-bold text-secondary hover:text-on-secondary-container transition-colors" href="#">Recover</a>
-</div>
-<input id="loginPassword" class="w-full bg-transparent border-b border-outline-variant focus:border-secondary transition-all duration-300 py-3 px-0 text-on-surface placeholder:text-outline focus:ring-0 text-sm" placeholder="••••••••" type="password"/>
-</div>
-<button class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-xs uppercase tracking-[0.1em] hover:bg-on-primary-fixed-variant transition-all duration-200 mt-4 active:scale-[0.98]" type="submit">
-          Sign In
-                </button>
-<p id="loginMessage" class="text-xs mt-2"></p>
-</form>
-</section>
-<section class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(13,28,50,0.06)] space-y-3">
-<h3 class="text-sm font-bold uppercase tracking-widest">Hardcoded Demo Access</h3>
-<p class="text-xs text-on-surface-variant">Static users are configured in the server. Use any account below to sign in instantly.</p>
-<div class="text-xs bg-surface-container-low p-3 rounded border border-outline-variant/40">
-<p><strong>Email:</strong> blankstar1233@gmail.com</p>
-<p><strong>Password:</strong> Demo@123</p>
-</div>
-<button class="w-full bg-primary-container text-on-primary py-2.5 rounded-md font-bold text-[10px] uppercase tracking-widest" data-user-email="blankstar1233@gmail.com" data-user-password="Demo@123" type="button">Fill Demo Account</button>
-<div class="text-xs bg-surface-container-low p-3 rounded border border-outline-variant/40">
-<p><strong>Existing User:</strong> test@gmail.com</p>
-<p><strong>Password:</strong> test@1</p>
-</div>
-<button class="w-full bg-secondary text-on-secondary py-2.5 rounded-md font-bold text-[10px] uppercase tracking-widest" data-user-email="test@gmail.com" data-user-password="test@1" type="button">Fill Existing User</button>
-<div class="text-xs bg-surface-container-low p-3 rounded border border-outline-variant/40">
-<p><strong>Private Office:</strong> client@finbridge.com</p>
-<p><strong>Password:</strong> Client@123</p>
-</div>
-<button class="w-full bg-slate-900 text-white py-2.5 rounded-md font-bold text-[10px] uppercase tracking-widest" data-user-email="client@finbridge.com" data-user-password="Client@123" type="button">Fill Private Office User</button>
-</section>
-<!-- Trust & Security Messaging -->
-<footer class="space-y-6">
-<div class="flex items-center justify-center gap-3 py-3 px-5 bg-tertiary-container/5 rounded-full mx-auto w-fit">
-<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">encrypted</span>
-<span class="text-[11px] font-semibold text-on-tertiary-fixed-variant uppercase tracking-wider">AES-256 Bit Encrypted Environment</span>
-</div>
-<div class="text-center space-y-4">
-<div class="flex justify-center items-center gap-6 opacity-40 grayscale group hover:grayscale-0 transition-all duration-500">
-<img alt="Compliance Badge" class="h-6" data-alt="minimalist white and grey regulatory compliance seal with professional geometric design and clean typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQLNWolVc4Dvlhg7uz7gXAICdeO17_hqjyCX3SgOCz4l0VfJi9W_4XYBiYdKWqwdNeDTlDjuD4mvFD5jFTYQPnDorUl1kBusK-JoDAa3pwtIzIHnYony9aD-31ukh7IBVGzx56qmhjX3Hpeirijv8MDE_9xiDi7DWnJ1ECxQNmL57LxzsYSsfg9JE4GOcguYTH0D22rYxwaObPgPHE_UHlxa1GsUNkBYK8_Bi7dsAsOuewZeD5Pga33xK9xBvQBrIikMDG7527L9fZ"/>
-<img alt="Privacy Shield" class="h-6" data-alt="sophisticated data protection shield icon in a refined metallic grey finish on a white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-6u37cG8E0dvne1rdrKNul0zFhM6MxFq3FJyGalwJCJ4q_HEhWxxLIewnrtpWHH3f3uXvn7Qz054agLfCInfHXEKELW6fZ-jHhUeL9reUrZxNiEAwS9Tyb4g3kl23aWWhgzkymCTaFec8yWMz0w9COg72V3pBL3HvWi7tSX5muVIZ8AhRJq25BnzLrmU8GnAQvufEUnRj-9qtePLL-ee4aygGGw1SLGrWhzY00idAdXI1zjUySMoM9oL2eehPLdrJrXoK6ypBbynX"/>
-</div>
-<p class="text-[10px] leading-relaxed text-on-surface-variant max-w-[320px] mx-auto uppercase tracking-tighter">
-                    Access is restricted to authorized users only. Any unauthorized access attempts are logged and reported. FinBridge complies with global banking privacy standards.
-                </p>
-</div>
-</footer>
-</main>
-<script src="/sign_in/signin.js"></script>
-<!-- Support Link Floating -->
-<div class="fixed bottom-8 right-8">
-<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors bg-white px-4 py-2 rounded-full shadow-sm">
-<span class="material-symbols-outlined text-sm">support_agent</span>
-            Institutional Support
-        </button>
-</div>
-</body></html>
+<body>
+  <div class="glow-orb top-left"></div>
+  <div class="glow-orb bottom-right"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="auth-container" id="loginForm">
+    <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+        <div class="brand-logo" style="width: 48px; height: 48px;"><div class="logo-3d" style="font-size: 1.25rem;">FB</div></div>
+    </div>
+    <h1>Welcome Back</h1>
+    <p>Sign in to access your FinBridge portfolios.</p>
+    
+    <form onsubmit="doLogin(event)">
+        <input type="email" class="input-field" placeholder="Professional Email" required />
+        <input type="password" class="input-field" placeholder="Password" required />
+        <button type="submit" class="btn-submit">Sign In securely</button>
+    </form>
+
+    <div class="auth-toggle">
+        Don't have an account? <a onclick="toggleView('signup')">Create one</a><br/><br/>
+        Admin? <a href="/admin.html">Access the OS</a>
+    </div>
+  </div>
+
+  <div class="auth-container" id="signupForm" style="display: none;">
+    <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+        <div class="brand-logo" style="width: 48px; height: 48px;"><div class="logo-3d" style="font-size: 1.25rem;">FB</div></div>
+    </div>
+    <h1>Open Account</h1>
+    <p>Finish your subscription creation.</p>
+    
+    <form onsubmit="doSignup(event)">
+        <input type="text" class="input-field" placeholder="Full Legal Name" required />
+        <input type="email" class="input-field" placeholder="Professional Email" required />
+        <input type="password" class="input-field" placeholder="Create Password" required />
+        <button type="submit" class="btn-submit">Subscribe & Create</button>
+    </form>
+
+    <div class="auth-toggle">
+        Already have an account? <a onclick="toggleView('login')">Sign in</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleView(view) {
+        if (view === 'signup') {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        } else {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+    }
+
+    function doLogin(e) {
+        e.preventDefault();
+        const inputs = e.target.querySelectorAll('input');
+        const email = inputs[0].value.toLowerCase();
+        const pass = inputs[1].value;
+        
+        if (pass !== '1234') {
+            alert('Invalid password! Password is 1234.');
+            return;
+        }
+        
+        if (email === 'admin@finbridge.com') {
+            window.location.href = "/admin.html";
+        } else if (email === 'ved@gmail.com') {
+            window.location.href = "/user-dashboard.html?user=ved";
+        } else if (email === 'arnav@gmail.com') {
+            window.location.href = "/user-dashboard.html?user=arnav";
+        } else {
+            alert('Unknown user! Try ved@gmail.com, arnav@gmail.com or admin@finbridge.com');
+        }
+    }
+
+    function doSignup(e) {
+        e.preventDefault();
+        const inputs = e.target.querySelectorAll('input');
+        const pass = inputs[2].value;
+        if (pass !== '1234') {
+            alert('Invalid password! Set password to 1234 for demo.');
+            return;
+        }
+        alert("DigiLocker KYC successful. Account processing with Stripe backend for Subscription! Success!");
+        window.location.href = "/user-dashboard.html?user=arnav";
+    }
+  </script>
+</body>
+</html>
