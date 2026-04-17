@@ -80,7 +80,7 @@ if (loginForm && loginMessage) {
     // Set pseudo-auth and redirect
     sessionStorage.setItem('finbridgeAdmin', 'true');
     setTimeout(() => {
-      window.location.href = 'admin.html';
+      window.location.href='admin.html';
     }, 1200);
   });
 }
